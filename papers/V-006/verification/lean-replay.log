@@ -1,0 +1,6 @@
+Lean 4.19.0 (arm64 macOS) · fresh local replay
+
+'VOOPAGoldbach.Publication006.bandExponent' does not depend on any axioms
+'VOOPAGoldbach.Publication006.decimalEnvelope' does not depend on any axioms
+'VOOPAGoldbach.Publication006.linkedNorm' depends on axioms: [propext]
+'VOOPAGoldbach.Publication006.linkedNormReserve' depends on axioms: [propext]

@@ -1,0 +1,130 @@
+# A positive prime count with a prescribed polylogarithmic cofactor
+
+VOOPA Corp · Publication 006 · Private integrated draft 0.2 · 14 December 2026
+
+## Abstract
+
+We derive a uniform asymptotic for representations of a large even target as a prime plus a prime times a product of 84 distinct band primes. The proof combines a growing-determinant minor-arc estimate, a major-arc estimate using a cited external Dirichlet zero-free theorem, and a rough Vaughan decomposition. The major and minor estimates are used at the same fixed logarithmic precision and on the same coefficient family.
+
+## 1. Statement
+
+Let
+
+\[
+K=84,\qquad c_1=806560000,\qquad c_i=8^{i-1}c_1,
+\qquad E=2\sum_{i=1}^{84}c_i=\frac{2c_1(8^{84}-1)}7.
+\]
+
+Thus \(E\approx1.6677369195580313\times10^{84}\). All these numbers are fixed constants, independent of the target integer.
+
+**Theorem.** For every sufficiently large even integer \(N\), put \(x=N/4\) and \(L=\log x\). There are primes \(p,q\) and distinct primes \(\ell_1,\ldots,\ell_{84}\) such that
+
+\[
+N=p+aq,\qquad a=\ell_1\cdots\ell_{84},\qquad
+N/4<p\le N/2,
+\]
+
+\[
+L^{c_i}<\ell_i\le L^{2c_i},\qquad \ell_i\nmid N,
+\qquad a\le(\log N)^E,
+\qquad q\ge\frac{N}{2(\log N)^E}.
+\]
+
+More precisely, let \(P_N\) count the distinct primes \(p\) in that interval for which such a representation exists. Write
+
+\[
+\mathfrak S(N)=2C_2\prod_{\substack{r\mid N\\r>2}}
+\frac{r-1}{r-2},\qquad
+C_2=\prod_{r>2}\left(1-\frac1{(r-1)^2}\right),
+\]
+
+where products indexed by \(r\) run over primes. Then, uniformly as \(N\) tends to infinity through the even integers,
+
+\[
+\boxed{P_N=\mathfrak S(N)(\log2)^{84}
+\frac{N}{4(\log(N/4))^2}\,(1+o(1)).}
+\]
+
+In particular,
+
+\[
+\boxed{P_N\ge\frac{C_2}{4}(\log2)^{84}
+\frac{N}{(\log N)^2}>0}
+\]
+
+for every sufficiently large even \(N\). Each counted \(N-p\) is squarefree with exactly 85 prime factors. Its largest prime factor has logarithm \((1-o(1))\log N\).
+
+No numerical threshold for “sufficiently large” is supplied. The enormous fixed exponent makes this an asymptotic result.
+
+## 2. Source coefficients and the reflected estimate
+
+Use \(\mathcal A_N\) for the products of one prime from each of the 84 bands in the theorem, and \(V_{\mathcal A}\) for the product of their reciprocal masses. Take \(Z=\exp(L^{.24})\), \(U=V=x^{1/5}\), and
+\[
+R(m)=\mathbf1_{P^-(m)>Z,\ (m,N)=1},
+\quad
+\alpha_m=\mu(m)R(m)m^{iv},
+\quad
+\beta_n=\tfrac12 R(n)n^{iv}\sum_{\substack{d\mid n\\d>V}}\Lambda(d).
+\]
+Here \(R(1)=1\). Restrict the coefficients to their respective dyadic intervals \((M,2M]\), \((T,2T]\), where \(M=2^jU\), \(T=2^kV\), and retain only boxes that meet the smoothed source interval. Then \(X=MT\asymp x\), \(M,T\gg x^{1/5}\), and \(|\beta_n|\le L\) for large \(N\). Take \(|v|\le L^{12}\). The fixed smooth dyadic partition \(\eta\) is real and supported in \([1,4]\), with dilates summing to one on the positive half-line. For every contributing dyadic \(Y\) we use
+\[
+V_{\mathcal A}^{-2}\sum_{h\ne0}
+\left|\sum_{a\in\mathcal A_N}\eta(a/Y)
+\sum_{N-mn=ah}\alpha_m\beta_n\right|^2
+\ll XY L^{-5}.
+\tag{1}
+\]
+The bound is uniform over these boxes, twists and dyadic scales with \(L^{E/2}/4\le Y\le L^E\). In the analytic notes the logarithm is sometimes \(\log X\), while band endpoints here always use \(L=\log x\). Since \(\log X=L+O(1)\), the local estimates stated in terms of actual endpoints and fixed cutoff powers have the same bounds. The source coprimality masks exclude \(mn=N\), so the square expansion has no \(h=0\) contribution.
+
+### 2.1 Major arcs
+
+The square has determinant \(bmn-ars=N(b-a)\). Put \(H=N\). Lift the circle arcs of base width \(O(L^{20}/Y)\) and denominator at most \(L^{20}\) by the map \(\theta\mapsto H\theta\bmod 1\). On the resulting major arcs the integral of each determinant character vanishes unless \(H\mid bmn-ars\). When that divisibility holds, the Jacobian and the \(H\) lifts cancel exactly. Insert a real even smooth determinant cutoff equal to one on the raw equality.
+
+The major-arc estimates in the companion derivation keep all numerators with a fixed base denominator together. For \(j/(Hq)\), the shift phase is an auxiliary-prime character expansion modulo \(q\). Additive and multiplicative Parseval on the full numerator set give the energy
+\[
+\frac{Hq}{\varphi(Hq)}
+\sum_{\chi\bmod Hq}|P_{\chi\xi}M_\chi B_\chi|^2.
+\]
+The source product has length \(O(X)\); by the divisor-square mean its energy before prime contraction is \(O(\varphi(Hq)XL^{O(1)})\). When \(n\) is not a unit modulo \(q\), split by \(g=(n,q)\) and apply this calculation to \(n/g\) modulo \(Hq/g\). The source energy improves by \(1/g\), and the numerator sum repeats \(g\) times. The other costs are powers of \(q\le L^{20}\). The masks \((m,H)=(n,H)=1\) and \((a,H)=1\) are used throughout.
+
+In the nonprincipal product character, one actual band prime supplies cancellation. The all-moduli Dirichlet zero-free half-plane \(\Re s>7/8\) yields the interval bound \(O(P^{15/16}L^4)\) for a dyadic prime interval at scale \(P\), including the fixed polynomial Mellin height range. One may apply Perron to the already twisted von Mangoldt sum before partial summation, so there is no factor proportional to the Mellin frequency. The generic contribution is at most \(XY P_{\min}^{-1/8}L^{2+15\cdot20+2\cdot84+11}\). The sufficient lower bound \(c_1>3896\) is satisfied. In the exceptional product character its source character has conductor dividing \(q\). The rough Möbius estimate of Lichtman, Proposition 8.1, then gives the needed arbitrary fixed logarithmic precision. The \(H\)-unit mask removes \(O(ML/Z+L)\) terms on the rough first variable. This bounds the major arcs by \(O(XYL^{-5})\).
+
+The zero-free half-plane used here follows from the separately published and independently kernel-checked Dirichlet theorem. The Lean file for Publication 006 checks four finite statements. The transfer and count here are mathematical derivations separate from that external formal development.
+
+### 2.2 Minor arcs
+
+The same lift identifies the physical minor kernel with the base kernel applied to the signed determinant quotient. With the exact shared auxiliary product \(d\), use endpoints \((dbm,s)\) and \((dar,n)\). The index-\(H\) lattice containing two primitive endpoints is unique. Extend each lattice block to lattice-primitive vectors, and extend the endpoint coefficient by zero off the original physical endpoints. This gives an exact compression of a self-adjoint operator. In a determinant-\(+H\) basis, the raw relative equation is \(\det(w,w')/d=b-a\), so the returning-prime phase has the orientation used by Lichtman's linked-step proof.
+
+The determinant-\(H\) box lemma averages the even trace with density \(\sigma_{-1}(H)/\zeta(2)\) and independent projective-line weights \(1/(p+1)\) at the auxiliary primes. The altered physical position condition in the second coordinate is a bounded endpoint multiplier. The signed unlinked Fourier estimate survives that projection, and the linked absolute row bounds restrict the same target counts as before. In the trace, a prime with \(j\) active runs carries the weight \(V_i^{-j}/(p+1)\) in band \(i\). This is the product of its first appearance, its returns from inactive status and its one projective-line weight. It agrees with the direct line average, including the initial factorial.
+
+Fix \(J=\lfloor L^{.49}\rfloor\), \(R_0=\lceil L^{1/2}/2\rceil\), \(A_0=20\), and 84 bands. The unmodified edge norm is at most \(L^{-17}\), with linked raw exponent \(1-.49\cdot84/2=-19.58\). A rank-\(\ell\) repeated-prime condition touches at most \(2\ell\) birth slots and has total coefficient mass at most \(L^{2\ell}\). Below the rank cutoff the changed edges cost at most \(L^{238}\) apiece and all other edges retain signed cancellation. Above it the constraints prescribe \(\ell\) birth values, yielding the \(\ell\)-th power of the maximum atomic weight. The low-rank exponent cost per \(R_0\) is \(832/630125\), and the high-rank exponent is at most \(-1603R_0\). The trace divided by \(DYX\) is bounded by
+\[
+O\bigl(\sigma_{-1}(H)L^{-32R_0}+L^{-2E_1R_0}\bigr)
+\]
+for any fixed geometric error precision \(E_1>12\). The joint lattice-counting error remains power-small because the log of the absolute path and prime-label complexity is \(O(L^{.99}\log L)=o(L)\). Endpoint interpolation and summation over \(D\) give \(O(XYL^{-5})\). The common-prime, exceptional endpoint, and bad-state comparison errors use the same band datum. Together with the major arcs this proves (1).
+
+## 3. Count of distinct source primes
+
+For \(k<N\), write \(G_N(k)=\#\{a\in\mathcal A_N:(N-k)/a\text{ is prime}\}\), with value zero for \(k\ge N\). It is at most two by unique factorization. On \([x/2,3x]\) the quotient prime lies above every band, so \(G_N(k)\) is an indicator. Restricting to \(N\)-units and to \(Z\)-rough source terms changes the prime count only by negligible terms. Apply the rough Vaughan identity with \(U,V\) as above to the log-weighted source count in \((x,u]\), \(x\le u\le2x\). The Type II coefficient is \(2\beta_n\) at zero twist. After endpoint smoothing at width \(xL^{-6}\), Mellin inversion reduces it to the twisted coefficients in (1). Truncation at \(|v|\le L^{12}\) gives error \(O(xL^{-4})\) and the truncated Mellin mass is \(O(\log L)\). The smoothing error is \(O(xL^{-4}+\sqrt x L)\) by the short-interval divisor bound and \(G_N\le2\).
+
+In the Type I terms the short rough divisor is at most \(UV\). Truncating roughness at \(O(\log L)\) small prime factors contributes a smooth divisor \(x^{o(1)}\). The resulting moduli are at most \(x^{2/5+o(1)}\), within Bombieri–Vinogradov for the quotient primes uniformly in \(a\le L^E\). The rough Möbius Euler product gives \(\mathfrak S(N)/V_Z(N)\) and the local sieve factor \(V_Z(aN)\) restores \(\mathfrak S(aN)\). This yields the log-weighted main term with integrand \(1/\log((N-t)/a)\). The counting deduction follows Aquila's Type I and Type II scheme with the actual coefficients and band sizes here.
+
+For fixed \(Y\), at most \(O(X/(YL))\) possible prime indices \(h\) occur, since \(Y\) is a fixed polylogarithmic power of \(x\). By Cauchy–Schwarz and (1) the contribution of a box and cofactor scale is \(O(XL^{-3})\). There are \(O(L)\) source dyads, \(O_E(\log L)\) cofactor scales and \(O(\log L)\) Mellin mass. This gives a log-weighted error \(O_E(xL^{-2}(\log L)^2)\). The argument is uniform in \(u\). Proper prime powers contribute \(O(\sqrt x)\) to the log-weighted count. Partial summation gives
+\[
+P_N=\sum_{a\in\mathcal A_N}\frac{\mathfrak S(aN)}a
+\int_x^{2x}\frac{dt}{\log t\,\log((N-t)/a)}
++O_E\!\left(\frac{x(\log L)^2}{L^3}\right).
+\]
+Each band has reciprocal mass \(\log2+o(1)\) uniformly after deleting the divisors of \(N\), by Mertens' theorem and \(\sum_{\ell\mid N,\ \ell>L^{c_i}}\ell^{-1}\ll L^{1-c_i}/\log L\). Since \(\ell\nmid N\) in every band, \(\mathfrak S(aN)/\mathfrak S(N)=1+O(84/L^{c_1})\) uniformly. Both logarithms in the integral equal \(L+O_E(\log L)\), so the integral is \(xL^{-2}(1+O_E(\log L/L))\). This gives the asymptotic in section 1. The lower bound follows from \(\mathfrak S(N)\ge2C_2\). The 84 band primes and the larger quotient prime account for all 85 factors of each complement.
+
+## Proof supplements and references
+
+- The supplements are the joint determinant lattice count, lifted major-arc estimate, prime-twist estimate, minor-arc operator transfer and 84-band parameter calculation, the count assembly and the independent counting review. The extended trace and exact collision-rank argument are recorded in the accompanying proof audit.
+- J. D. Lichtman, *Improved bounds for the binary Chowla conjecture*, arXiv:2611.28392v1, Proposition 8.1 and §§9–11. https://arxiv.org/html/2611.28392v1
+- G. Lü, Z. Wang and J. Wu, *On the Hardy–Littlewood–Chowla conjecture*, arXiv:2610.20242. https://arxiv.org/abs/2610.20242
+- W. Aquila, *Conditional results at N-p: higher divisor sums, band-prime cofactors, and a conditional reduction*, Theorem C, §§4–5 and Appendix B. https://hexagonmath.org/pdf/2611.00959v1
+- External formal Dirichlet proof checks, including the all-moduli statement and the axiom audit. https://mrubinst.github.io/grh-lean-verification/ and https://math.mit.edu/~drew/shortgrh/
+
+## Research and AI disclosure
+
+VOOPA Corp conducted the research through VOOPA Goldbach Lab, using VOOPA World Engine to orchestrate intelligence and VOOPA Signal Labs to evaluate research signals. OpenAI’s ChatGPT assisted the investigation, including GPT‑6.2 Sol and GPT‑6.3 Astra across the program. Google Gemini reviewed Publication 006. The program also uses Anthropic’s Claude for review. Research across services and devices is only partly captured in the local record. This integrated private draft remains subject to final manuscript review.

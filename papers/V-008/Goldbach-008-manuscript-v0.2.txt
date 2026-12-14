@@ -1,0 +1,354 @@
+# Mean size and positive density of a correction to a Chen weight
+
+VOOPA Corp · Publication 008 · Private release draft 0.2 · 14 December 2026
+
+## Abstract
+
+We count the actual prime-anchor rows entering the positive part of a specified pointwise Chen-weight correction. The weighted and unweighted means use ordinary prime-product counting on an ordered simplex and a two-dimensional average over actual pairs. An upper sieve and the singular-series second moment yield a positive-density consequence. A small Lean file checks the rational chamber calculation, and the historical sources record additional finite checks.
+
+## 1. Statement and precise scope
+
+Put
+
+\[
+a=\frac{100}{1149},\qquad b=\frac{50}{309},\qquad
+c=\frac12-3a=\frac{183}{766},\qquad
+d=\frac12-2a=\frac{749}{2298}.
+\]
+
+Use the literal fifteen-term weight and the original-row/cofactor convention in the frozen file
+`ix_pass24_switch_repaired_li_weight_and_positive_contamination.md` in the proof notes.
+For a squarefree, central, N-unit integer m=N-p with prime p, let r_N(m) be the printed row coefficient and r_N^*(m) the corrected coefficient. The correction replaces the fourth-prime condition in S15,
+
+\[
+b\le t_4<d-t_3,
+\]
+
+by b<=t4<c, retaining the same selected-prime order and the same residual sieve at the second selected prime. No other term is changed. The relevant primary displays are Wu, Lemma 2.2, and Li, Lemma 3.1; their aggregate conclusions are distinct from a pointwise minorant assertion.
+
+For m with sorted distinct prime factors q1<...<qk, put ti=log(qi)/log(N). When all ti>=a, let j,ell,g be the counts in [a,b), [b,c), [c,1/3), and define
+
+\[
+F(t)=\sum_{i=3}^{j}\sum_{v=j+1}^{j+\ell}
+1_{t_i+t_v\ge d}.
+\tag{1.1}
+\]
+
+An empty sum is zero. The frozen exact row result is
+
+\[
+r_N^*(m)\le0\quad(k\ge3),\qquad
+[r_N(m)]_+=[F(t)-g]_+,
+\tag{1.2}
+\]
+
+and the positive part is supported only in degrees 5 through 9. A row with a factor below N^a has coefficient zero in this comparison. For j>=2 and k>=3 the sharper identities are r_N^*=-g and r_N=F-g. This proof uses actual selected tuples and cofactor sieves, rather than inferring a pointwise statement from an aggregate theorem.
+
+Define the actual correction count, using the original prime-anchor logarithm,
+
+\[
+K_N=\sum_{\substack{p+m=N\\p\ \mathrm{prime}}}^{*}
+\log p\,1_{\Omega(m)\ge3}[r_N(m)]_+.
+\tag{1.3}
+\]
+
+The star retains the original reflection-invariant physical union
+I_N union (N-I_N), I_N=(N/4,N/2], with inherited endpoints; both squarefree, W-rough and N-unit masks; and exactly one contribution for each prime-anchor row. It has physical width N/2. Replacing log p by the symmetric logarithmic weight changes the means below by relative O(1/log X), and is not an extra count. Let K_N^0 be the same sum with the logarithm omitted.
+
+On the ordered simplex
+
+\[
+\mathcal T_k=\{a<t_1<\cdots<t_k,\ \sum_{i=1}^k t_i=1\},
+\]
+
+define phi_k(t)=[F(t)-g(t)]_+ and
+
+\[
+\mathcal D_K=\sum_{k=5}^{9}
+\int_{\mathcal T_k}
+\frac{\phi_k(t)}{t_1\cdots t_k}\,dt_1\cdots dt_{k-1},
+\quad t_k=1-\sum_{i<k}t_i.
+\tag{1.4}
+\]
+
+This is the coordinate measure obtained by eliminating t_k, not Euclidean surface measure. There is no factorial division because the factors are ordered. Every integrand is bounded on its compact support and has only finitely many hyperplane discontinuities.
+
+**Theorem.** With the actual Goldbach normalization
+
+\[
+B_N\sim\frac{\mathfrak S(N)N}{2\log N},\qquad
+\mathfrak S(N)=2C_2\prod_{\substack{q\mid N\\q>2}}\frac{q-1}{q-2},
+\]
+
+one has
+
+\[
+\boxed{\begin{aligned}
+\sum_{\substack{X<N\le2X\\N\ \mathrm{even}}}K_N
+&=\left(\frac34\mathcal D_K+o(1)\right)\frac{X^2}{\log X},\\
+\sum_{\substack{X<N\le2X\\N\ \mathrm{even}}}K_N^0
+&=\left(\frac34\mathcal D_K+o(1)\right)\frac{X^2}{(\log X)^2},\\
+\frac{\sum_{X<N\le2X,\ 2\mid N}K_N}
+{\sum_{X<N\le2X,\ 2\mid N}B_N}
+&\longrightarrow\mathcal D_K
+\ge\frac{1250}{656073}>\frac1{525}.
+\end{aligned}}
+\tag{1.5}
+\]
+
+Moreover there is an absolute delta>0 such that, for all sufficiently large X,
+
+\[
+\boxed{\#\{X<N\le2X:\ 2\mid N,\ K_N\ge B_N/1050\}\ge\delta X.}
+\tag{1.6}
+\]
+
+The constants are tied to the fixed rational parameters above. No effective value of the sufficiently-large threshold is asserted. In particular K_N is not uniformly o(B_N), and neither the weighted nor unweighted correction can be absorbed into an O(N^(1-a) (log N)^C) error for any fixed C.
+
+These are statements about a positive contamination debit of a proposed pointwise bank weight. They do not prove that the full signed aggregate inequality in either cited paper is false: other rows can compensate it. They also do not create a positive Goldbach reserve.
+
+## 2. A strict arithmetic chamber and a rational lower bound
+
+Consider the four-dimensional open box
+
+\[
+\begin{array}{ll}
+9/100<t_1<11/100,&11/100<t_2<27/200,\\
+27/200<t_3<4/25,&39/200<t_4<47/200,
+\end{array}
+\qquad t_5=1-t_1-t_2-t_3-t_4.
+\tag{2.1}
+\]
+
+All threshold comparisons are strict:
+
+\[
+a<t_1<t_2<t_3<b<t_4<c<1/3<t_5,
+\qquad 9/25<t_5<47/100,
+\qquad t_3+t_4>d.
+\tag{2.2}
+\]
+
+For example t3+t4>27/200+39/200=33/100>d. The box therefore has j=3, ell=1, g=0, h=1, F=1. Its complete higher-degree printed row coefficient is one and its corrected coefficient is zero.
+
+The box volume is 1/2000000. Throughout it,
+
+\[
+t_1t_2t_3t_4t_5
+<\frac{11}{100}\frac{27}{200}\frac4{25}\frac{47}{200}\frac{47}{100}
+=\frac{656073}{2500000000}.
+\]
+
+Hence its contribution to (1.4) is at least
+
+\[
+\frac{1/2000000}{656073/2500000000}
+=\frac{1250}{656073}>\frac1{525}.
+\tag{2.3}
+\]
+
+The non-strict lower sign is a conservative version of the strict bound. All arithmetic here is rational. The corresponding real box inequalities and ratio are a separate finite Lean target; this is not a Lean proof of the prime number theorem or (1.5).
+
+## 3. The ordinary finite-prime counting input, with its normalization
+
+We use the following direct consequence of the ordinary prime number theorem.
+Let k be fixed and let psi be a bounded, piecewise continuous function of the ordered own-log prime factors of a squarefree integer, supported where every coordinate is at least some fixed eta>0. Put
+
+\[
+D_\psi=\int_{\substack{\eta<t_1<\cdots<t_k\\\sum t_i=1}}
+\frac{\psi(t)}{t_1\cdots t_k}\,dt_1\cdots dt_{k-1}.
+\]
+
+For fixed 0<u<v one has
+
+\[
+\sum_{\substack{uX<m\le vX\\m=q_1\cdots q_k,\ q_1<\cdots<q_k}}
+\psi\left(\frac{\log q_1}{\log m},\ldots,\frac{\log q_k}{\log m}\right)
+=\left((v-u)D_\psi+o(1)\right)\frac{X}{\log X}.
+\tag{3.1}
+\]
+
+The error is uniform for u,v in any fixed finite partition of a compact positive interval. Upper and lower approximations by finer fixed partitions give the corresponding weak convergence of these counting measures.
+
+Here is the counting argument behind (3.1). First restrict each of the first k-1 prime factors to fixed small logarithmic boxes, away from the order and psi boundaries. If D=q1...q_(k-1), the last prime lies in the actual multiplicative interval (uX/D,vX/D], further restricted by the last factor's box. Every such last-prime scale exceeds a fixed positive power of X. The ordinary PNT therefore applies uniformly as that scale tends to infinity. Its factor is 1/log(q_k). Summing the other factors with weight 1/D uses
+
+\[
+\sum_{X^s<q\le X^t}\frac1q
+=\log(t/s)+o(1)
+\]
+
+for fixed positive s<t, obtained by partial summation from PNT. Thus each independent logarithmic coordinate supplies dt_i/t_i and the final factor supplies 1/t_k, with the single outside factor X/log X. The physical length supplies v-u. Refining the fixed boxes yields (3.1). Boundary boxes have vanishing limiting measure because their coordinate hyperplanes have measure zero and all denominators stay bounded. Repeated factors can be excluded directly by strict ordering; alternatively their integer count is O(X^(1-eta) (log X)^C), which is negligible here.
+
+This is an unshifted prime-product theorem. It is not a PNT for prime complements at each prescribed N, nor an assumption that reflected populations are independent.
+
+## 4. Passing to actual prime anchors while averaging N
+
+Let L=log X and restrict X<N<=2X and m to the original physical union. Then m and p=N-m both lie in [X/4,3X/2]. Consequently
+
+\[
+\frac{\log q_i}{\log N}
+=\frac{\log q_i}{\log m}+O(1/L)
+\]
+
+uniformly for every constituent prime. Replace the N-relative step function in (1.1)-(1.2) by the own-log step function phi_k. A difference is possible only within O(1/L) of one of finitely many threshold hyperplanes (ti=a,b,c,1/3 or ti+tj=d).
+
+To bound the resulting total error rigorously, first cover these sets by a fixed epsilon-neighborhood in the compact simplex. Formula (3.1) bounds its prime-product count by O(epsilon X/L)+o_epsilon(X/L). The weighted number of prime anchors in the physical range is O(X), by the ordinary PNT. Therefore its whole averaged error is O(epsilon X^2/L)+o_epsilon(X^2/L). Let X tend to infinity first, then epsilon tend to zero. This proves an o(X^2/L) error without a prime-complement estimate at any single N. The analogous unweighted error is o(X^2/L^2).
+
+The same argument handles the fixed-roughness boundary, the cofactor threshold boundaries and the physical endpoints. For all surviving positive rows k is between 5 and 9. Every factor exceeds a fixed power of X, so the W-rough mask is automatic for large X. The prime anchor is also W-rough and squarefree.
+
+The N-unit masks are automatic on these central compact composite rows for large X. If the prime p divides m, then m/p<=3 by centrality, whereas m/p contains another prime exceeding N^a>3. This is impossible. Thus gcd(m,p)=gcd(m,N)=gcd(p,N)=1 exactly.
+
+After summing over N, we are counting all ACTUAL integer pairs (m,p) in the two-dimensional region
+
+\[
+\mathcal R_X=\{(m,p):X<m+p\le2X,\quad
+\tfrac14<m/(m+p)<\tfrac34\},
+\tag{4.1}
+\]
+
+with m in the stated prime-product populations and p prime. Both are odd for large X, so every pair automatically produces even N. There is no extra factor one half: parity has already been enforced by the actual pairs. Conversely each row in the averaged sum is one such pair. The midpoint endpoints do not alter the leading measure.
+
+On any fixed physical rectangle the product of the two ordinary counting measures has density (D_psi/L) dm dp: the composite measure is (3.1), and the prime-anchor weighted measure satisfies
+
+\[
+\sum_{uX<p\le vX}\log p=(v-u)X+o(X).
+\]
+
+Approximate (4.1) from inside and outside by finitely many rectangles. Their boundary area tends to zero, and positive ordinary counting bounds control that boundary. In coordinates v=m+p and s=m/(m+p), the Jacobian is v, so
+
+\[
+\operatorname{area}(\mathcal R_X)
+=\int_X^{2X}\int_{1/4}^{3/4}v\,ds\,dv
+=\frac34X^2.
+\tag{4.2}
+\]
+
+Sum over k=5,...,9 and apply the boundary cleanup above. This proves the first formula in (1.5). Since log p=L+O(1) throughout (4.1), removing the original-row logarithm proves the second formula. Keeping the symmetric logarithm produces the same leading result for the same reason.
+
+## 5. The singular normalization and its second moment
+
+Let
+
+\[
+g(d)=1_{d\ \mathrm{odd}}\mu^2(d)\prod_{q\mid d}\frac1{q-2}.
+\]
+
+Then mathfrak S(2m)=2C2 sum_(d|m)g(d), and the absolutely convergent Euler product gives
+
+\[
+\sum_{d\ge1}\frac{g(d)}d
+=\prod_{q>2}\left(1+\frac1{q(q-2)}\right)=C_2^{-1}.
+\]
+
+Dominated convergence applied to floor(Y/d)/Y gives
+
+\[
+\sum_{m\le Y}\mathfrak S(2m)=2Y+o(Y).
+\]
+
+Partial summation, followed by log N=log X+O(1), gives
+
+\[
+\sum_{\substack{X<N\le2X\\2\mid N}}B_N
+=\left(\frac34+o(1)\right)\frac{X^2}{\log X}.
+\tag{5.1}
+\]
+
+Combining (5.1) with Sections 2-4 proves the third formula in (1.5). In particular
+
+\[
+\limsup_{\substack{N\to\infty\\2\mid N}}\frac{K_N}{B_N}
+\ge\mathcal D_K>1/525.
+\tag{5.2}
+\]
+
+For the positive-density refinement, we also need only an elementary second-moment bound. Define the nonnegative squarefree multiplicative function h on odd integers by
+
+\[
+h(q)=\left(\frac{q-1}{q-2}\right)^2-1
+=\frac{2q-3}{(q-2)^2}.
+\]
+
+Since sum h(d)/d=product_(q>2)(1+h(q)/q)<infinity,
+
+\[
+\sum_{m\le Y}\mathfrak S(2m)^2
+\le4C_2^2Y\sum_d\frac{h(d)}d\ll Y.
+\]
+
+Therefore
+
+\[
+\sum_{\substack{X<N\le2X\\2\mid N}}B_N^2
+\ll \frac{X^3}{(\log X)^2}.
+\tag{5.3}
+\]
+
+## 6. A uniform positive upper envelope, and many actual N
+
+The bounded row coefficient in (1.3) is at most 81, since its positive support has k<=9 and F is a sum of at most k^2 indicators. Dropping factor counts and other restrictions in a positive upper bound leaves pairs m,N-m both free of primes below N^a.
+
+We record the elementary upper sieve with its exact uniform input. Choose a sufficiently small fixed epsilon<a and z0=N^epsilon; take D=N^(1/2), with log D/log z0 a sufficiently large fixed number. For a prime ell<=z0, exclude the residue classes 0 and N modulo ell. The number of excluded classes is
+
+\[
+\nu_N(\ell)=\begin{cases}1,&\ell\mid N,\\2,&\ell\nmid N.\end{cases}
+\]
+
+Since N is even, nu_N(2)=1, and all local densities are less than one. The exact integer residue count for squarefree d is N nu_N(d)/d+O(nu_N(d)), with nu_N(d)<=2^omega(d). The dimension-two fundamental upper sieve has bounded coefficients, and its total remainder is O(sum_(d<=D)2^omega(d))=O(D log D). Its dimension condition is uniform in N because nu_N(ell)<=2 for odd ell. Its local product obeys
+
+\[
+\prod_{\ell\le z_0}\left(1-\frac{\nu_N(\ell)}\ell\right)
+\ll\frac{\mathfrak S(N)}{(\log z_0)^2}
+\ll_\epsilon\frac{\mathfrak S(N)}{(\log N)^2}.
+\tag{6.1}
+\]
+
+Indeed the primes dividing N replace (1-2/ell) by (1-1/ell), exactly introducing (ell-1)/(ell-2). Primes dividing N beyond z0 only enlarge the full singular factor. Mertens' product formula gives the remaining log-square factor. The integer-count error is negligible uniformly because mathfrak S(N)>=2C2>0. Thus the original rough-pair count is O(mathfrak S(N)N/log^2 N), and
+
+\[
+0\le K_N\le C B_N
+\tag{6.2}
+\]
+
+for an absolute fixed C and all sufficiently large even N.
+
+This is a standard unconditional upper sieve using only counts of integer residue classes, not prime distribution at moving moduli. A precise cited form of the input is Tao, *254A, Notes 4: Some sieve theory*, Lemma 17 and Corollary 19; the argument above supplies the N-dependent local factors and exact remainders for this application.
+
+Put theta=1/1050 and let G_X be the set in (1.6). On its complement K_N<theta B_N. Therefore (1.5), (5.1) and (6.2) imply
+
+\[
+C\sum_{N\in G_X}B_N
+\ge\sum_{N\in G_X}K_N
+\ge\left(\mathcal D_K-\theta+o(1)\right)
+\sum_{\substack{X<N\le2X\\2\mid N}}B_N
+\gg\frac{X^2}{\log X}.
+\]
+
+Cauchy-Schwarz and (5.3) then give
+
+\[
+\#G_X\ge
+\frac{(\sum_{N\in G_X}B_N)^2}{\sum_{X<N\le2X,\ 2\mid N}B_N^2}
+\gg X.
+\]
+
+This proves (1.6). The assertion is positive density for a correction count, not positive density for a new prime-pair theorem.
+
+## 7. Scope of the correction
+
+The weighted correction has positive average proportion relative to the singular-series normalization. It is also a fixed positive proportion of that normalization for a positive density of even targets. The corrected row accounts for a population that cannot be absorbed into the stated power-saving error. The conclusion concerns the size of the pointwise correction. The aggregate Chen inequalities use other rows as well and require their own analysis.
+
+## Dependencies and sources
+
+1. Frozen Pass 24 corrected-row proof cited in Section 1; its withdrawn predecessor is not used.
+2. Ordinary prime number theorem, partial summation, Mertens' product theorem; the finite-product consequence used here is derived in Section 3.
+3. Fundamental upper sieve with bounded coefficients and fixed dimension; the exact application is in Section 6. Primary exposition: https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/ , Lemma 17 and Corollary 19.
+4. J. Wu, *Chen's double sieve, Goldbach's conjecture and the twin prime problem, 2*, Acta Arithmetica 131 (2008), 367-387, Lemma 2.2 and its proof: https://www.impan.pl/shop/publication/transaction/download/product/81935 .
+5. Runbo Li, *On Chen's theorem, Goldbach's conjecture and almost prime twins II*, Mathematical Reports 28(78) (2026), 39-61, Lemma 3.1: https://imar.ro/journals/Mathematical_Reports/Pdfs/2026/1_2/3.pdf . These citations identify the weight and its aggregate scope; they are not assumptions that the disputed pointwise property holds.
+
+
+The supplied Lean 4.19.0 replay checks four rational chamber statements. The archived Pass 17 files and logs record additional finite row examples and conditional row classifications. Their Mathlib build was not rerun here. The proofs of the means and positive density are the analytic arguments in Sections 3–6. Gemini and a local proof review checked these arguments.
+
+## Research and AI disclosure
+
+VOOPA Corp conducted the research through VOOPA Goldbach Lab. The research program used VOOPA World Engine to orchestrate intelligence and VOOPA Signal Labs to evaluate research signals. OpenAI’s ChatGPT, including GPT‑6.2 Sol and GPT‑6.3 Astra across the program, assisted the mathematical investigation. The program uses Anthropic’s Claude and Google Gemini for critical review. Gemini reviewed Publication 008 and did not report a specific model version. Program activity spans services and devices, so the local record can contain only part of the provenance.

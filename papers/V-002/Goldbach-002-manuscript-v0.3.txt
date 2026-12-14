@@ -1,0 +1,232 @@
+# An explicit positive-mass prime minorant
+
+VOOPA Corp · Publication 002 · Private mass theorem draft 0.3 · 14 December 2026
+
+## Abstract
+
+We construct an explicit pointwise minorant of the primes on \((X,2X]\) with mass at least \(X/(400\log X)\) for sufficiently large \(X\). The construction modifies the first even sieve cutoff and uses a reproducible interval-arithmetic certificate on finitely many ordered prime-exponent profiles. The same argument gives a lower bound \(X/(2400\log X)\) in each fixed reduced class modulo 7.
+
+## Statement
+
+**Theorem.** For every sufficiently large \(X\), the explicit function \(\rho_X\) below satisfies
+\[
+\rho_X(n)\le\mathbf 1_{\mathbb P}(n),\qquad
+\sum_{X<n\le2X}\rho_X(n)\ge\frac{X}{400\log X}.
+\tag{1}
+\]
+For each \(c\in(\mathbb Z/7\mathbb Z)^\times\),
+\[
+\sum_{\substack{X<n\le2X\\n\equiv c\ (7)}}\rho_X(n)\ge\frac{X}{2400\log X}.
+\]
+Write \(P^-(n)\) for the least prime factor, \(P^-(1)=\infty\), and \(\omega(d)\) for the number of distinct prime factors. These bounds concern the signed minorant with its prescribed cutoff and repair rules.
+
+## Pointwise construction
+
+Take
+\[
+ D_0=X^{0.538},\qquad z_0=X^{1/(\log\log X)^3},\qquad z=\sqrt{2X}.
+\]
+An eligible divisor is squarefree with all its primes in \((z_0,z)\).
+For its factors \(p_1>\cdots>p_j\), write \(x=\log_X p_1\),
+\(y=\log_X p_2\) and \(t=x+2y\) when the divisor contains at least two
+primes. At the first even step use \(t<0.538\) if \(y<0.13\).
+If \(y\ge0.13\), require \(G(x,t)\) or \(G(y,t)\), where \(G(v,t)\)
+means the conjunction
+\[
+\begin{array}{rlrl}
+ t&<0.572,&3t-v&<1.4997,\\
+ 75v+121t&<85.4968,& v+4t&<2.9999,\\
+ 3v+2t&<1.78115,&68v+78t&<63.9968 .
+\end{array}                                                    \tag{3}
+\]
+Every later even step \(i\ge4\) retains the test
+\(p_1\cdots p_{i-1}p_i^2<D_0\). There is no additional test at an
+odd step. Set \(\lambda_1=1\), \(\lambda_d=\mu(d)\) when the eligible divisor
+passes all its tests, and \(\lambda_d=0\) otherwise. Let
+\[
+ L_0(n)=\mathbf 1_{P^-(n)>z_0}\sum_{d\mid n}\lambda_d.
+\]
+
+**Lemma 1. Signs and least-prime identity.**
+
+On \((X,2X]\), \(L_0(n)=1\) for primes and \(L_0(n)\le0\) for composites
+apart from the possible endpoint \(n=2X=z^2\) with \(z\) prime.
+For a rough composite with \(p=P^-(n)<X^{0.13}\) write \(n=p^r m\)
+with \(p\nmid m\). Then
+\[
+ -L_0(n)=\sum_{\substack{d\mid m\\d\ {\rm retained}\\\omega(d)\ {\rm odd}}}
+                \mathbf 1_{dp^2\ge D_0}.                          \tag{4}
+\]
+
+**Proof.**
+
+A rough composite has a least eligible prime \(p\) unless
+\(n=2X=z^2\). Indeed its least prime is at most \(\sqrt n\le z\),
+with equality at \(z\) only in the excluded case. Among eligible
+squarefree divisors of \(n\), multiplication by \(p\) bijects the
+divisors not containing \(p\) with those containing it. In decreasing
+prime order the operation appends the least prime, so every previously
+evaluated prefix is identical. A failed prefix gives two zero weights.
+If the shorter divisor is retained and has even degree, the extension
+has odd degree and introduces no test, giving weights \(+1,-1\).
+If the shorter divisor is retained and has odd degree, the new even test
+either passes, giving weights \(-1,+1\), or fails, giving weights
+\(-1,0\). Every pair thus has nonpositive total.
+When \(p<X^{0.13}\), the new test is \(dp^2<D_0\). This holds both
+at the first even step and at all later even steps. It gives (4).
+Prime inputs have only the empty eligible divisor. Inputs failing the
+initial roughness condition have zero weight and are composite for large
+\(X\). The isolated endpoint can be set to zero.
+
+
+Define \(K=\mathbf 1_{\mathbb P}-L_0\) after this endpoint convention. Use \(\rho_X=1\)
+on primes and zero on nonsquarefree composites. On squarefree composites
+set \(\rho_X=L_0+K\) when the least prime is below \(X^{0.13}\) or the
+following entire-cell test succeeds. On all other composites use \(L_0\).
+
+For a squarefree profile with \(k\) prime factors above or at \(X^{0.13}\),
+let \(a_0\le\cdots\le a_{k-1}\) be the ascending prime exponents.
+For \(k=3,4,5,6,7\), assign the first \(k-1\) entries to cells of side
+\(1/H\) with \(H=20000,2500,500,500,500\), respectively.
+The certificate uses the simplex \(\sum a_i=1\) for the last coordinate.
+On actual inputs \(\sum a_i=1+\log_X(n/X)\). The mass proof accounts for the difference between actual and limiting profiles. The last-coordinate interval is obtained from the
+complementary sum, with optional intersection with its independent
+bounds from ordering. Credit a cell whenever one of these tests holds.
+
+
+**1.** Some nonempty proper prime subgroup has exponent interval inside
+\([0.4735,0.5265]\). It is enough to test subsets excluding the dependent
+last coordinate because the complementary interval is symmetric about
+\(1/2\) on the limiting simplex.
+**2.** Some partition of all prime labels into three nonempty groups
+has exponent intervals \(m,\nu,\ell\) entirely satisfying
+\[
+\begin{gathered}
+  m>1/3+0.0001,\qquad m<0.4998,\qquad m-\ell>0.0001,\\
+  2\nu+3\ell<1.5,\qquad 196\nu+121\ell<85.4968,\\
+  5\nu+4\ell<2.9999,\qquad 5\nu+2\ell<1.78115,\qquad
+  146\nu+78\ell<63.9968 .
+\end{gathered}                                                    \tag{5}
+\]
+The three groups correspond to scales \(M,N,L\).
+
+
+Choose the first successful grouping in a fixed order. The repair adds
+the complete \(K(n)\) or zero on each squarefree composite. This proves
+the pointwise inequality in (1), independently of the distribution
+argument. The rank-two balanced sector is left unrepaired.
+
+## The mass and the exact certificate
+
+On the limiting ordered simplex the high-minimum profile has
+\(3\le k\le7\). Since \(5(0.13)>0.538\), every retained
+coefficient of degree four and above vanishes. Let \(u\) count
+eligible singleton primes \(a_i<1/2\), and let \(F(x,y)\) be the
+new first-even test. The complete pointwise polynomial on this
+limiting profile is
+\[
+ L_0=1-u+
+     \sum_{\substack{0\le i<j<k\\a_j<1/2\\F(a_j,a_i)}}(1-i).
+ \tag{9}
+\]
+The pair contributes \(1\), and the \(i\) smaller primes give
+\(i\) odd extensions of weight \(-1\). On an uncredited cell,
+to upper-bound \(-L_0\) count possible singleton terms and
+possible defect-increasing pair terms. Subtract a defect-reducing
+pair only if it is certain. Replace a negative upper bound by zero.
+
+For a cell on the first \(k-1\) coordinates let \(J_i/H\) be
+their lower endpoints. On the limiting simplex a safe lower
+numerator for \(a_{k-1}\) is
+\[
+ L_*=\max\{0.13H,J_{k-2}, H-\textstyle\sum_iJ_i-(k-1)\}.
+\]
+For a gate linear form \(Ax+By\) with dependent \(x=a_{k-1}\)
+and \(y=a_i\), write \(Ha_j=J_j+\delta_j\), \(0\le\delta_j\le1\)
+for the independent coordinates. The exact dependence is
+\[
+ H(Ax+By)=A(H-\textstyle\sum_j J_j)+BJ_i
+               +(B-A)\delta_i-A\sum_{j\ne i}\delta_j.
+\]
+The lower and upper bounds are obtained using the signs of these
+coefficients and intersected with the coordinate bounds from ordering.
+This matters, for example, for the gate term whose coefficients
+are \(A=5,B=4\).
+
+Here are the details of the limiting measure. Let \(B\) be a box in
+the first \(k-1\) coordinates on which the induced last coordinate
+\(a_*=1-\sum_{i<k-1}a_i\) stays in a compact subinterval of \((0,1)\).
+If the box is a positive distance from all order, grid and gate
+boundaries, every actual last coordinate from the product interval
+\((X,2X]\) satisfies the same flags for large \(X\), since it differs
+from \(a_*\) by at most \(\log 2/\log X\). Given the first primes,
+put \(Y=\prod_{i<k-1}p_i\). The ordinary prime number theorem counts
+the last prime on \((X/Y,2X/Y]\) as
+\((1+o(1))X/(Y\log X\,a_*)\) uniformly on the box, since
+\(X/Y\) tends to infinity at least as a fixed power of \(X\).
+For each fixed interval of positive exponents, partial summation
+gives \(\sum_{X^u<p\le X^v}1/p\to\int_u^v dt/t\).
+The product of these reciprocal-prime measures therefore converges
+on boxes. Approximate the bounded continuous factor \(1/a_*\)
+from above and below by step functions on subdivisions. After
+normalizing by \(X/\log X\) the limit is
+\(\int_B da_0\cdots da_{k-2}/(a_*\prod_{i<k-1}a_i)\).
+
+For a fixed small neighborhood of the finitely many boundary
+hyperplanes, cover it by finitely many boxes in the region where
+all exponents are bounded away from zero. The same count without
+order and gate conditions gives an upper bound by the volume of the
+cover times a fixed density bound. Taking narrower neighborhoods
+after the \(X\)-limit makes their contribution vanish. This also
+handles the \(O(1/\log X)\) movements of the actual flags. Strict
+prime order counts each squarefree composite once. For \(k=2\), an unrepaired composite contributes
+only when both primes are below \(\sqrt{2X}\); both are then
+at scale \(\sqrt X\), giving \(O(X/\log^2 X)\) such inputs.
+
+If \(U_{\rm cell}\) is the integer upper defect, the cell charge is
+bounded by \(H U_{\rm cell}/(L_*\prod_{i<k-1}J_i)\). Charge the whole
+box even if some of it lies outside the ordered simplex. Round
+each charge upwards to a multiple of \(2^{-80}\). The original
+C++ implementation was recovered from the research archive and
+freshly compiled and run on all five ranks. It reproduced every
+integer numerator from that archive.
+
+
+| Rank | Grid | Upper numerator over 2⁸⁰ |
+| --- | --- | --- |
+| 3 | 20000 | 1058179576208939829769346 |
+| 4 | 2500 | 142355162511159390183328 |
+| 5 | 500 | 4063461187638072641067 |
+| 6 | 500 | 137826052354310494552 |
+| 7 | 500 | 7795043707577607105 |
+
+
+The sum of these integers is \(1204743821003799180695398\).
+Subtracting it from \(2^{80}\) gives
+\(4181998610829994010778\), and
+\[
+ 400\cdot4181998610829994010778-2^{80}
+    =463873624717368429605024>0.
+\]
+The certified limiting mass lower bound is
+\(0.003459268172602265\ldots\) in units \(X/\log X\).
+This strict reserve absorbs the \(o(X/\log X)\) terms and proves
+(1) for sufficiently large \(X\). No effective starting threshold
+is claimed.
+
+For the same mass proof in a fixed reduced class modulo 7, all
+constituent primes in the high-minimum cells are eventually coprime
+to 7. After fixing the first \(k-1\), require the last prime to
+lie in class \(c_7Y^{-1}\bmod7\). The prime number theorem in the
+six fixed reduced classes gives one sixth of the last-prime main
+term uniformly in the chosen class and in the same range of scales.
+The independent boundary argument still applies, and the original
+prime mass has the same factor \(1/6\). The resulting lower bound
+is \(0.003459268172602265\ldots/6\) in units \(X/\log X\), which
+is strictly greater than \(1/2400\).
+
+## Reproducibility and attribution
+
+The accompanying C++ source evaluates the cells with outward integer rounding. The five archived numerators and the positive final mass margin are in the manuscript. The Lean source also checks the scalar comparisons recorded in the research version. The analytic passage to the limiting prime measure is the written proof above.
+
+VOOPA Corp conducted this research through VOOPA Goldbach Lab, using VOOPA World Engine to orchestrate intelligence and VOOPA Signal Labs to evaluate research signals. OpenAI’s ChatGPT assisted the mathematical investigation, including GPT‑6.2 Sol and GPT‑6.3 Astra across the program. Anthropic Claude and Google Gemini reviewed the construction and certificate in the earlier manuscript. The Claude session was configured as Sonnet 5.5. The Gemini session was reported as Neon 4. Research across services and devices is only partly captured in the local record.

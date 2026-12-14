@@ -1,0 +1,114 @@
+{
+  "status": "Independent exact upward-rounded certificate; all component numerators separately recompiled and reproduced by the root agent",
+  "source_code": "first_cut_variable_gate_q0473_certificate.cpp",
+  "source_sha256": "692f706dd8f00676acd79d0d972e7cdfaa78ec84bb922a57f3a99d2a4f8698a1",
+  "compiler_command": "g++ -O3 -std=c++17 first_cut_variable_gate_q0473_certificate.cpp -o first_cut_variable_gate_q0473_certificate",
+  "modulus_factor_exponents": [
+    "0.473",
+    "0.0271"
+  ],
+  "full_modulus_exponent": "0.5001",
+  "old_later_even_test_exponent": "0.538",
+  "least_unrepaired_prime_exponent": "0.13",
+  "maynard_full_cell_subset_band": [
+    "0.4735",
+    "0.5265"
+  ],
+  "first_even_gate": {
+    "variables": "x>=y; t=x+2y; high-minimum cells have y>=.13",
+    "rule": "G(x,t) OR G(y,t)",
+    "G_strict_inequalities": [
+      "t < .572",
+      "3t-v < 1.4997",
+      "75v+121t < 85.4968",
+      "v+4t < 2.9999",
+      "3v+2t < 1.78115",
+      "68v+78t < 63.9968"
+    ]
+  },
+  "pair_enclosure": "Exact rectangle bounds for each linear form after substituting the dependent last exponent, intersected with the separate last-coordinate ordering bounds; certain positive terms, possible negative terms",
+  "rounding": "Every positive cell rational is rounded upward to a multiple of 2^-80 using unsigned __int128",
+  "runs": [
+    {
+      "command": "./first_cut_variable_gate_q0473_certificate 20000 3 3 4730",
+      "k": 3,
+      "mesh_denominator": 20000,
+      "cells": 12409434,
+      "covered_cells": 3823201,
+      "zero_defect_cells": 1809264,
+      "charged_cells": 6776969,
+      "maximum_defect_upper": 2,
+      "upper_numerator": "1058179576208939829769346",
+      "denominator": "1208925819614629174706176",
+      "upper_decimal_display": "0.875305630039614078887026055662429213383851633878407483280171"
+    },
+    {
+      "command": "./first_cut_variable_gate_q0473_certificate 2500 4 4 4730",
+      "k": 4,
+      "mesh_denominator": 2500,
+      "cells": 12150601,
+      "covered_cells": 8974046,
+      "zero_defect_cells": 262780,
+      "charged_cells": 2913775,
+      "maximum_defect_upper": 3,
+      "upper_numerator": "142355162511159390183328",
+      "denominator": "1208925819614629174706176",
+      "upper_decimal_display": "0.117753430526066625730880049806336730411349122960018576122820"
+    },
+    {
+      "command": "./first_cut_variable_gate_q0473_certificate 500 5 7 4730",
+      "k": 5,
+      "mesh_denominator": 500,
+      "cells": 384855,
+      "covered_cells": 354782,
+      "zero_defect_cells": 3516,
+      "charged_cells": 26557,
+      "maximum_defect_upper": 5,
+      "upper_numerator": "4063461187638072641067",
+      "denominator": "1208925819614629174706176",
+      "upper_decimal_display": "0.00336121631427591425426795365833307067775226339989558255183510"
+    },
+    {
+      "command": "./first_cut_variable_gate_q0473_certificate 500 5 7 4730",
+      "k": 6,
+      "mesh_denominator": 500,
+      "cells": 292534,
+      "covered_cells": 280990,
+      "zero_defect_cells": 0,
+      "charged_cells": 11544,
+      "maximum_defect_upper": 11,
+      "upper_numerator": "137826052354310494552",
+      "denominator": "1208925819614629174706176",
+      "upper_decimal_display": "0.000114007038412204216991755402515118164585850024650426348671317"
+    },
+    {
+      "command": "./first_cut_variable_gate_q0473_certificate 500 5 7 4730",
+      "k": 7,
+      "mesh_denominator": 500,
+      "cells": 11044,
+      "covered_cells": 5298,
+      "zero_defect_cells": 0,
+      "charged_cells": 5746,
+      "maximum_defect_upper": 20,
+      "upper_numerator": "7795043707577607105",
+      "denominator": "1208925819614629174706176",
+      "upper_decimal_display": "0.00000644790902891166897973209733361242036731031390672796987928450"
+    }
+  ],
+  "denominator": "1208925819614629174706176",
+  "deficiency_upper_numerator": "1204743821003799180695398",
+  "deficiency_upper_decimal_display": "0.996540731827397734758145546626947745057906180576878796273377",
+  "mass_lower_numerator_before_negligible_tails": "4181998610829994010778",
+  "mass_lower_decimal_display_before_negligible_tails": "0.00345926817260226524185445337305225494209381942312120372662321",
+  "claimed_theorem_mass": "1/400",
+  "exact_positive_margin_test_400_times_mass_numerator_minus_denominator": "463873624717368429605024",
+  "margin_over_one_over_400_decimal_display": "0.00095926817260226524185445337305225494209381942312120372662321",
+  "comparison_to_truncated_scheduled_claim": "This independently reconstructed enclosure is stronger than the truncated .9967429835825303 claim. The original source code is unavailable, so the cause of that difference is undetermined. Removing the extra ordering intersection did not change any component. The truncated number was not used to produce this certificate.",
+  "prior_certificates": "The .45 and .46 source files and result files were not modified.",
+  "root_independent_reproduction": {
+    "P3_upper_numerator": "1058179576208939829769346",
+    "P4_upper_numerator": "142355162511159390183328",
+    "P5_to_P7_upper_numerator": "4209082283699960742724",
+    "checked_scope": "Dependent-coordinate linear bounds, all gate coefficients, ordered cell cover, coefficient signs and unsigned-128-bit size limits"
+  }
+}

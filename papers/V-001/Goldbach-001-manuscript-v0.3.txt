@@ -1,0 +1,555 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{candidate}{Theorem candidate}
+\newcommand{\pair}[2]{\langle #1,#2\rangle_w}
+\newcommand{\PP}{P_1}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\e}{\mathrm e}
+\title{A signed representation of weighted Goldbach correlations by squarefree composites}
+\author{VOOPA Corp\\\small VOOPA Goldbach Lab}
+\date{Private referee draft 0.3 \quad 14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A complementary-divisor identity at the square-root cutoff expresses the
+weighted binary Goldbach correlation in terms of a signed correlation
+on squarefree composites with an even number of prime factors and two
+correction terms. We prove the exact finite identity. We give an
+analytic argument for the candidate approximation with error
+\(O_w(X(\log X)^{-0.085})\), to be checked independently. The signed
+correlation has no proved positive lower bound.
+\end{abstract}
+
+\section{Setup and the finite identity}
+
+Let \(X\) be a positive multiple of \(14\), put \(L=\log X\), and fix
+\(w\geq0\) smooth, compactly supported in \((1/3,2/3)\), symmetric
+under \(u\mapsto1-u\), and satisfying \(\int w(u)\,du=1\).
+Set
+\[
+ \pair{F}{K}=\sum_{\substack{2\le n\le X-2\\(n,X)=1}}
+ w(n/X)F(n)K(X-n),\qquad \PP(n)=(\log n)\mathbf1_{n\ {\rm prime}},
+ \qquad G=\pair{\PP}{\PP}.
+\]
+Define, for integers \(n>1\),
+\[
+ H(n)=\mu^2(n)\sum_{d\mid n}\mu(d)(\log(n/d^2))_+,\qquad
+ V(n)=\tfrac12\mu^2(n)\sum_{d\mid n}\mu(d)|\log(n/d^2)|.
+\]
+Here \(t_+=\max(t,0)\), and \(\mu\) is the M\"obius function.
+
+\begin{proposition}
+For all \(n>1\), \(H(n)=\PP(n)+V(n)\). The support of \(V\)
+consists only of squarefree composite integers with an even number of
+prime factors. If \(n=pq\) and \(p<q\) are primes, \(V(n)=2\log p\).
+If \(n\) is squarefree with at least four distinct prime factors and
+its largest prime factor exceeds \(\sqrt n\), then \(V(n)=0\).
+Moreover,
+\[
+ G=\pair{V}{V}-\bigl(\pair{H}{H}-2\pair{H}{\PP}\bigr).
+ \label{eq:finite}
+\tag{1}
+\]
+\end{proposition}
+\begin{proof}
+Use \(2t_+=t+|t|\), \(\sum_{d\mid n}\mu(d)=0\), and
+\(-\sum_{d\mid n}\mu(d)\log d=\Lambda(n)\). Multiplication by
+\(\mu^2(n)\) reduces \(\Lambda(n)\) to \(\PP(n)\).
+For squarefree \(n\), complementary divisors \(d,n/d\) have equal
+absolute logarithms, and \(\mu(n/d)=\mu(n)\mu(d)\), so the terms
+cancel for odd factor count. If \(n=pm\) with \(p>\sqrt n\), the
+positive hinge sees exactly the divisors of \(m\). For \(m>1\) their
+sum equals \(2\Lambda(m)\). This yields the assertions for \(pq\) and
+for the larger factor counts. Symmetry of the pairing and
+\(V=H-\PP\) give \eqref{eq:finite}.
+\end{proof}
+
+Also, if \(X>14\), the unit condition loses no prime pair. If a
+prime \(n\) divides \(X\), and \(X-n\) is prime, then both primes
+must be \(n\), forcing \(X=2n\). The only such multiple of \(14\)
+is \(14\). A squarefree product of four primes with log shares near
+\(1/4\) has negative \(V\), so positivity of the correlation is a
+separate problem.
+
+\section{Proposed analytic approximation}
+
+\begin{candidate}
+Uniformly as \(X\to\infty\) through multiples of \(14\), for each
+fixed \(w\) as above,
+\[
+ G=\pair{V}{V}+O_w(XL^{-0.085}).
+ \tag{2}
+\]
+\end{candidate}
+
+Here is the analytic argument for review. Put \(h=(\log L)^2\) and
+let \(H^{-}\) be \(H\) with hinge \((\log(n/d^2)-2h)_+\).
+The required estimates are
+\[
+ \pair{H}{H}=4X\SSS(X)+O_{w,A}(XL^{-A}),\quad
+ \pair{H^{-}}{\PP}=2X\SSS(X)+O_{w,A}(XL^{-A}),\quad
+ \pair{H-H^{-}}{\PP}\ll_w XL^{-0.085},
+ \tag{3}
+\]
+where the Goldbach singular series is
+\[
+ \SSS(X)=\prod_{p\mid X}(1-1/p)^{-1}
+          \prod_{p\nmid X}\left(1-\frac{1}{(p-1)^2}\right).
+\]
+Since \(X\) is even the second product excludes \(p=2\).
+
+\subsection{The truncated mixed term and the double hinge}
+
+Expand each squarefree mask by \(\mu^2(n)=\sum_{s^2\mid n}\mu(s)\).
+Truncate \(s\) and its opposite-side counterpart \(t\) at \(L^K\).
+The number of inputs with a square divisor \(s^2\) for \(s>L^K\)
+is \(O(X/L^K+\sqrt X)\). Fixed divisor moments and Cauchy--Schwarz
+absorb the weights, giving \(O_{w,A}(XL^{-A})\) for large \(K\).
+Write \(D=[s^2,d]\), \(D'=[t^2,e]\), and keep \(D,D'\) coprime to
+\(X\) in the unit-restricted sum.
+
+For the mixed term, \(D\leq \sqrt X\,\e^{-h}L^{2K}\).
+The classical Bombieri--Vinogradov theorem \cite{bv} bounds the sum
+of maximal errors for \(\psi(y;D,r)-y/\phi(D)\) by \(XL^{-A'}\)
+for \(y\le X\), reduced \(r\), and \(D\le\sqrt X L^{-B_0(A')}\).
+Our bound on \(D\) is below that limit for each fixed \(A'\) and \(K\)
+because \(h=(\log L)^2\). Replacing \(\psi\) by the prime-log sum
+costs \(O(\sqrt X L^2)\) per modulus before summation, so it remains
+negligible on this shorter modulus range, including divisor weights
+by their mean bound. The reduced class is \(X\bmod D\). Dropping
+the restriction that the opposite prime be coprime to \(X\) costs
+at most \(\omega(X)\) prime inputs, each with weights
+\(O(X^{o(1)}L^2)\). Partial summation costs \(O_w(L)\) for the
+variation of the hinge times \(w\). A modulus has at most
+\(\tau(D)^2\) representations by \(s,d\). For the maximal
+prime-log error \(E(D)\ll X \tau(D)L/D\), Cauchy--Schwarz gives
+\[
+ \sum_D \tau(D)^2 E(D)
+ \leq \Big(\sum_D E(D)\Big)^{1/2}
+      \Big(\sum_D\tau(D)^4 E(D)\Big)^{1/2}
+ \ll_{A'} (XL^{-A'})^{1/2}(XL^{O(1)})^{1/2}.
+\]
+Choose \(A'\) sufficiently large after the desired saving. The
+resulting density is \(1/\phi(D)\).
+
+For the double hinge, expand \(\mathbf1_{(n,X)=1}\) via
+\(\sum_{b\mid(n,X)}\mu(b)\). The terms \(b>X^{0.0001}\)
+are negligible even with pointwise divisor bounds. For each
+other \(b\), set \(Z_b=X/b\) and \(n=b\ell\).
+The congruences are \(\ell=0\bmod D\) and \(\ell=Z_b\bmod D'\).
+They are compatible precisely for \((D,D')=1\), and the density
+in \(n\) is \(1/(bDD')\). To justify smoothing, fix an even
+smooth nonnegative convolution kernel supported on \([-1,1]\)
+with integral one, rescale it to radius \(\delta=L^{-B}\), and
+write \(F_\delta\) for its convolution with \(t_+\). It agrees
+with \(t_+\) when \(|t|>\delta\) by evenness and satisfies
+\(\|F_\delta-t_+\|_\infty\le\delta\). On the relevant support
+\(F_\delta=O(L)\), \(F'_\delta=O(1)\), and
+\(F_\delta^{(j)}=O_j(\delta^{1-j})\) for \(j\ge2\).
+Before expanding the unit condition the difference of the
+products of truncated divisor sums is bounded in absolute value
+by \(O(\delta L\tau(n)^2\tau(X-n)^2)\). The unit condition only
+decreases this majorant. Cauchy--Schwarz and fourth divisor moments
+give \(O_w(\delta X L^{C})\) in total. In the zero mode the same
+error is bounded by \(O_w(\delta L X\sum1/(bDD'))\).
+Here \(D\ge d,D'\ge e\), and \(s,t\le L^K\), so the density sum
+costs at most a fixed power of \(L\). Choose \(B\) large in terms
+of \(K\) and \(A\).
+
+For dyadic scales \(U\asymp D, W\asymp D'\), Poisson summation in
+\(\ell\) gives the zero frequency just described. The other
+frequencies have prefactor \(Z_b/(DD')\), transform argument
+\(jZ_b/(DD')\), and phase \(e(jZ_b\overline{D}/D')\) up to
+conjugation, where \(e(t)=\exp(2\pi it)\). Fix \(\eta=0.0001\). Fourier decay leaves
+\(1\leq |j|\leq X^\eta UW/Z_b\). For a nonempty frequency range,
+\(Z_b/(UW)\leq X^\eta\). Both moduli are
+\(O(\sqrt X L^{2K})\) by the square-mask truncation.
+For fixed \(s,t\) and \(g=(d,s),g'=(e,t)\), put \(\rho=D/U\),
+\(\sigma=D'/W\), \(\lambda=Z_b/(UW)\), \(d_1(\rho)=gU\rho/s^2\) and
+\(d_2(\sigma)=g'W\sigma/t^2\). For dyadic cutoffs \(\chi_1,\chi_2\) supported
+on a fixed compact subset of the positive axis, the amplitude
+after extracting \(\lambda\), up to a change in Fourier sign, is
+\[
+\mathcal B_j(\rho,\sigma)=
+  \frac{\chi_1(\rho)\chi_2(\sigma)}{\rho\sigma}
+  \int w(u)F_\delta\!\left(\log\frac{Xu}{d_1(\rho)^2}\right)
+     F_\delta\!\left(\log\frac{X(1-u)}{d_2(\sigma)^2}\right)
+     e\!\left(-\frac{j\lambda u}{\rho\sigma}\right)\,du .
+\tag{3a}
+\]
+This formula retains the rapid phase from the hinge. To bound any
+fixed number of derivatives in \(\rho,\sigma\), apply the product rule
+inside the integral. The resulting terms have a factor
+\((j\lambda)^k\) only when \(k\) derivatives hit the exponential,
+with the remaining amplitudes and their fixed \(u\)-derivatives
+bounded by powers of \(L\). On \(|j\lambda|\le1\) this gives a
+direct bound. On \(|j\lambda|>1\), integrate by parts in \(u\)
+at least \(k\) times, using the constant phase derivative
+\(-j\lambda/(\rho\sigma)\). There are no boundary terms since \(w\)
+is compactly supported. Hence every fixed mixed derivative of
+\(\mathcal B_j\) is \(O(L^{C})\) with \(C\) depending on the
+derivative order and \(B\), uniformly in \(j\). Extra integrations
+also give \(O_{J}(L^{C_J}(1+|j\lambda|)^{-J})\) before summing
+the discarded frequency tail. Summing that bound over
+\(|j\lambda|>X^\eta\), and including the prefactor \(\lambda\),
+costs \(O_J(L^{C_J}X^{-\eta(J-1)})\) per modulus pair. This
+follows by the integral comparison when \(\lambda\le X^\eta\)
+and the full convergent \(j\)-sum when \(\lambda>X^\eta\).
+Take \(J\) large to pay all moduli and mask counts.
+
+Extend (3a) by zero and periodically on a fixed box containing the
+supports in its interior. Integrating its Fourier coefficients
+twice in each variable gives
+\[
+ |\widehat{\mathcal B_j}(k_1,k_2)|
+ \ll L^C(1+|k_1|)^{-2}(1+|k_2|)^{-2}.
+\]
+The Fourier series separates \(\rho,\sigma\) with \(\ell^1\) norm
+\(O(L^C)\), independent of the retained frequency. The two
+Fourier phases have modulus one and belong in the two coefficient
+sequences. The arithmetic restrictions \((D,D')=1\) remain in the
+bilinear form, and all other fixed masks stay in the individual
+sequences. This yields the separation on the full retained range
+without treating the hinge phase as slowly varying.
+
+Use Bettin--Chandee \cite[Theorem 1]{bc} with numerator parameter
+\(A_{\mathrm{BC}}=1\), coefficient \(\nu_1=1\) and multiplier
+\(\vartheta=jZ_b\ne0\). This is the singleton supported on
+\([A_{\mathrm{BC}}/2,A_{\mathrm{BC}}]\). The two coefficient norms contribute
+\((UW)^{1/2}\) up to log powers, the multiplier factor is
+\(O(X^{\eta/2})\), and the two terms in their bound contribute
+\((UW)^{0.35+\epsilon}(U+W)^{0.25}\) and
+\((UW)^{0.375+\epsilon}(U+W)^{0.125}\).
+Using \(U,W\ll\sqrt X L^{2K}\), these terms including the norms
+are \(O(X^{39/40+O(\epsilon)+o(1)})\) and
+\(O(X^{15/16+O(\epsilon)+o(1)})\), before the multiplier factor.
+The compact scale supports can be split into a bounded number of
+intervals of the theorem's dyadic form, changing only constants.
+The extracted \(\lambda\) times the number of retained nonzero
+frequencies is \(O(X^\eta)\), since each satisfies
+\(|j|\le X^\eta/\lambda\). The first term therefore gives the
+upper exponent \(39/40+3\eta/2+O(\epsilon)+o(1)
+=0.97515+O(\epsilon)+o(1)\). All mask counts and dyadic partitions
+cost \(X^{o(1)}\), since \(s,t\le L^K\) and
+\(\tau(X)=X^{o(1)}\). Taking the fixed \(\epsilon\) sufficiently
+small leaves a power saving. Restore the unsmoothed hinge in the
+density term using the bound above.
+
+At fixed \(s\), write \(d=gr\) with \(g\mid s\) and \((r,s)=1\).
+Then \(D=s^2r\). The \(r\)-sum after this change has, in the mixed
+case, the factor
+\[
+ \sum_{(r,sX)=1}\frac{\mu(r)}{\phi(r)}
+             \left(\log\frac{Y}{gr}\right)_+,\qquad
+ Y=\sqrt n\,\e^{-h}.
+\]
+The double case uses \(\mu(r)/r\), \(Y=\sqrt n\) and the
+additional restriction \((r,D')=1\). If \((s,D')>1\) the
+density is already zero. Replacing \(g\) by 1 in the hinge costs
+only a negligible error: the difference is the integral of the
+harmonic M\"obius partial sum on \([Y/g,Y]\) with measure \(du/u\).
+The needed bound is \(O_A(L^{-A})\) for
+\(\sum_{r\le u,(r,Q)=1}\mu(r)/r\) and
+\(\sum_{r\le u,(r,Q)=1}\mu(r)/\phi(r)\), uniformly
+\(Q\le X^4\), \(X^{0.49}\le u\le X\).
+To see this uniformity, divide the corresponding one-variable
+Dirichlet series by \(1/\zeta(1+z)\) and write the quotient as
+\(\sum_m c_Q(m)m^{-z}\). Put \(\sigma_0=1/\log L\).
+For primes not dividing \(Q\), the absolute coefficient factor
+weighted at \(-\sigma_0\) is either 1 (the \(1/r\) case) or
+\(1+O(p^{-2+\sigma_0})\) (the \(1/\phi(r)\) case).
+Indeed, in the latter case the local quotient is
+\((1-p^{-z}/(p-1))/(1-p^{-1-z})\) and its nonconstant
+terms form a geometric series with first coefficient
+\(-p^{-z}/[p(p-1)]\). For primes dividing \(Q\), the factor
+is \((1-p^{-1+\sigma_0})^{-1}\). For \(p\le L^2\),
+\(p^{\sigma_0}\le e^2\) and Mertens' estimate bounds the
+product by \((\log L)^{O(1)}\), after absorbing finitely many
+small primes. For \(p>L^2\) use \(\omega(Q)\ll L\) and
+\(p^{-1+\sigma_0}\le e^2/L^2\). Consequently
+\(\sum_m |c_Q(m)|m^{\sigma_0}\ll(\log L)^{O(1)}\).
+Convolve with \(\mu(n)/n\). The range \(m>\sqrt u\) has
+absolute coefficient mass at most
+\(u^{-\sigma_0/2}(\log L)^{O(1)}\), against a bounded
+harmonic M\"obius sum. In the complementary range use the
+classical zero-free-region prime number theorem \cite{mv} at
+\(u/m\ge\sqrt u\) with arbitrarily large log saving. This
+proves the asserted uniform bounds. All instances, including
+\(Q=sXD'\), have \(Q\le X^4\). The other harmonic sums and
+square-mask multiplicities cost at most powers of \(L\).
+For the double density, fix \(t,e\) first. If \((s,D')=1\),
+the inner \(r\)-sum has puncture \(Q=sXD'\); after replacing
+\(g\) by 1, every remaining part of that sum is independent of
+\(g\). Summing \(\mu(g)\) therefore removes \(s>1\). For the
+remaining slice \(s=1\), fix \(D=d\) and write
+\(e=g'r_2\), \(g'\mid t\), \((r_2,t)=1\), so \(D'=t^2r_2\).
+The terms vanish if \((t,D)>1\); otherwise the second hinge
+sum uses the puncture \(tXD\) and weight \(\mu(r_2)/r_2\).
+The same uniform harmonic estimate now replaces \(g'\) by 1,
+and the resulting sum is independent of \(g'\). Summing
+\(\mu(g')\) removes \(t>1\). In both steps, summation of
+the replacement errors against the remaining masks and moduli
+costs at most powers of \(L\), since \(D\ge d\), \(D'\ge e\),
+and the remaining unshifted hinge is \(O(L)\).
+
+The remaining Euler products, before the outside factors 2 and
+4 from the logarithmic hinges, are
+\[
+ \prod_{p\nmid X}(1-p^{-z}/(p-1)),
+ \qquad
+ \prod_{p\nmid X}(1-p^{-1-z}-p^{-1-v}).
+\]
+Removing the reciprocal zeta factors leaves values at the origin
+equal to \(\SSS(X)\) and \(X\SSS(X)/\phi(X)\), respectively.
+The latter cancels the unit density \(\sum_{b\mid X}\mu(b)/b\).
+For each remaining one-variable hinge use
+\[
+ \sum_{r\le Y}\frac{\mu(r)}r\log(Y/r)=1+O_A((\log Y)^{-A}),
+\]
+obtained by integrating the harmonic M\"obius partial sum
+\(M(u)=\sum_{r\le u}\mu(r)/r\) against \(du/u\) on \([1,Y]\).
+The zero-free-region estimate makes the tail from \(Y\) to
+infinity negligible. Its full integral equals
+\(\lim_{s\downarrow0}1/(s\zeta(1+s))=1\) by partial
+summation and dominated convergence.
+For an explicit double-variable calculation, let \(c(r,s)\)
+be the coefficients of the second Euler product after removing
+\(1/(\zeta(1+z)\zeta(1+v))\). At \(p\nmid X\), put
+\(u_p=p^{-1-z}\), \(v_p=p^{-1-v}\). The quotient factor is
+\[
+ \frac{1-u_p-v_p}{(1-u_p)(1-v_p)}
+ =1-\frac{u_pv_p}{(1-u_p)(1-v_p)} .
+\]
+Thus its nonconstant weighted absolute coefficient mass at
+\((-\sigma_0,-\sigma_0)\) is \(O(p^{-2+2\sigma_0})\).
+At \(p\mid X\) use the two geometric factors
+\((1-u_p)^{-1}(1-v_p)^{-1}\) and the same prime split.
+Hence \(\sum_{r,s}|c(r,s)|(rs)^{\sigma_0}
+\ll(\log L)^{O(1)}\).
+Writing \(R(Y)=\sum_{d\le Y}(\mu(d)/d)\log(Y/d)\)
+with \(R(Y)=0\) for \(Y\le1\), the double log-hinge convolution is
+\(\sum_{r,s}c(r,s)R(Y_1/r)R(Y_2/s)\), with \(Y_1,Y_2\)
+comparable to \(\sqrt X\).
+For \(r,s\le X^{0.1}\), \(R(Y_1/r)\) and \(R(Y_2/s)\)
+each equal \(1+O_A(L^{-A})\). Otherwise the coefficient tail
+is \(O(X^{-0.1\sigma_0}(\log L)^{O(1)})\), and the trivial
+bound \(|R(Y)|\ll L^2\) suffices for \(Y\le X\).
+Thus the value is \(\sum_{r,s}c(r,s)+O_A(L^{-A})\),
+uniformly over the support and \(X\). The mixed product is
+the corresponding one-dimensional convolution, where
+\(Y=\sqrt n\,e^{-h}\) still satisfies \(Y\ge X^{0.49}\).
+The integral over \(w\) has normalization \(X\) in the original
+variable. This yields the first two estimates of (3).
+
+\subsection{Removal of the shift against a prime}
+
+Take \(T=L/(\log L)^3\), \(z=\exp(T)\) and
+\(Z_0=\exp(L/(\log L)^2)\). On squarefree \(n\) write \(n=av\)
+with \(a\) the full product of its primes up to \(z\).
+The terms with \(a>\exp(L/\log L)\) contribute less than any
+fixed negative power of \(L\): Rankin's inequality with exponent
+\(1/T\) bounds their count by
+\[
+ X\exp(-(\log L)^2)\prod_{p\le z}(1+p^{1/T}/p).
+\]
+The product is \(O(T)\). Cauchy--Schwarz and fixed divisor
+moments accommodate the weights thereafter.
+
+For \(g(t)=2(t_+-(t-h)_+)\) and
+\(J_a(t)=\sum_{r\mid a}\mu(r)g(t-\log r)\) the difference is
+\[
+ H(n)-H^{-}(n)=\sum_{d\mid v}\mu(d)J_a(\tfrac12\log n-\log d).
+\]
+When \(a>1\), the support of \(J_a\) is in \([0,h+\log a]\).
+For fixed \(a,d\) write \(n=adk\). Then \(k\) is free of
+primes through \(z\) and \(X-adk\) is prime on the support.
+Exclude both residues modulo primes up to \(z\) and the second
+residue alone through \(Z_0\), omitting the primes dividing \(adX\).
+Write \(\nu(p)=2\) or \(1\) according to these two ranges, and
+\(\nu(p)=0\) at the omitted primes. At each retained prime the
+residues are distinct when \(\nu(p)=2\), since \(p\nmid adX\).
+For a set of primes with squarefree product \(m\), the Chinese
+remainder theorem gives \(Y\prod_{p\mid m}\nu(p)/p\) integers
+in an interval of length \(Y\) up to \(O(\prod_{p\mid m}\nu(p))\).
+Use the even Bonferroni truncation at the first even integer
+\(K_0\ge C\log L\). The total endpoint error is
+\(O((1+2Z_0)^{K_0+1})=X^{O(1/\log L)}\). The main sum differs
+from the product by at most \(\sum_{j>K_0}M^j/j!\), where
+\(M=\sum_{p\le Z_0}\nu(p)/p\le2\log L+O(1)\). The bound
+\(j!\ge(j/\e)^j\) gives \(O(L^{-A})\) for any prescribed \(A\)
+on increasing \(C\).
+
+Before omitting primes dividing \(adX\), the product over odd
+primes is \(O(1/(T\log Z_0))\) by Mertens. For the
+two-residue factors one uses \((1-2/p)\le(1-1/p)^2\).
+The omitted odd primes up to \(L^2\) increase the product by
+at most \((\log L)^{O(1)}\), and those beyond \(L^2\) by a
+bounded factor since there are \(O(L)\) of them. The prime
+\(2\) is omitted because \(X\) is even. The admissible \(k\)
+are therefore \(\ll X(\log L)^{O(1)}/(adTL)\), uniformly for the
+indicated \(a,d,X\) and for every subinterval of the support, using
+\(X/(ad)\ge X^{0.49}\) and \(\log Z_0=L/(\log L)^2\) to
+absorb the errors.
+
+For \(a=1\), \(g\) is \(O(h)\), \(d\le \sqrt X\) and
+\(\sum_{d\le\sqrt X,\,P^-(d)>z}1/d\ll L/T\) by the
+Euler product. After restoring the prime logarithm this gives
+\(O(XhL(\log L)^{O(1)}/T^2)=O(XL^{-1}(\log L)^{O(1)})\).
+For \(a>1\), \(d=X^{1/2+o(1)}\).
+The one-residue version of the same sieve gives
+\(\sum 1/d\ll 1/T\) over rough \(d\) in each unit log interval
+in this range: apply the preceding truncation with \(\nu(p)=1\)
+up to \(z\) and divide the count on \([D,\e D]\) by \(D\).
+Since \((\log n)/2\) varies by at most \((\log 2)/2\), for each
+unit interval in the argument of \(J_a\) the possible \(\log d\)
+lie in a band covered by at most three unit intervals.
+Restoring the prime logarithm, the resulting error is
+\[
+ \ll_w \frac{X(\log L)^{O(1)}}{T^2}
+       \sum_{a>1}\frac1a\sum_{\ell\in\mathbb Z}
+       \sup_{[\ell,\ell+1]}|J_a|.
+ \tag{4}
+\]
+
+Set \(q=3/4\), \(\alpha=1/10\), and \(b=2^\alpha/q\).
+Plancherel bounds the harmonic mean of the squared Sobolev norm by
+\[
+ \sum_{a>1}\frac{q^{\omega(a)}}a
+       \int (|J_a|^2+|J_a'|^2)\ll h^2 T^{2q}.
+\]
+Indeed \(g'=2\mathbf1_{(0,h)}\) has transform
+\(O(\min(h,|\xi|^{-1}))\), and the finite product is
+\(\prod_{p\le z}(1+q|1-p^{-i\xi}|^2/p)-1\).
+It is \(O((T|\xi|)^2)\) for \(|\xi|\le 1/T\) by
+\(\sum_{p\le z}(\log p)^2/p\ll T^2\). For
+\(1/T\le|\xi|\le1\), split at \(\log p=1/|\xi|\).
+The small-argument part of the logarithm of the product is
+bounded. In the rest, the nonoscillating part is
+\(2q\log(T|\xi|)+O(1)\) and
+\(\int_{1/|\xi|}^{T}\cos(\xi u)\,du/u=O(1)\).
+Partial summation with the classical prime number theorem
+gives an additional \(O(1)\) since its error on the log scale
+decays as \(\exp(-c\sqrt u)\) up to fixed powers of \(u\).
+Thus the product is \(O((T|\xi|)^{2q})\) there.
+For \(|\xi|>1\), split instead at
+\(U=A_0^2\log^2(3+|\xi|)\) in \(\log p\).
+Take \(A_0\) fixed and large. If \(U<T\), write
+\(\sum_{\log p\le u}p^{-1}=\log u+C_0+E(u)\), with
+\(|E(u)|\ll\exp(-c'\sqrt u)\) by partial summation from the
+classical prime number theorem. The oscillatory prime sum above
+\(U\) equals \(\int_U^T\cos(\xi u)\,du/u\) plus the two
+endpoint errors and the integral of \(\xi E(u)\sin(\xi u)\).
+The endpoints cost \(O(1)\), and taking \(A_0\) sufficiently
+large gives \(|\xi|\int_U^\infty\exp(-c'\sqrt u)\,du=O(1)\).
+Integration by parts gives \(O(1/(|\xi|U))\) for the
+oscillatory integral itself.
+The part below \(U\) is bounded in absolute value by
+\(4q\sum_{\log p\le\min(U,T)}1/p\). Together with the
+nonoscillating part above \(U\), this bounds the product by
+\(O(T^{2q}(\log(3+|\xi|))^C)\) for an absolute \(C\), also
+when \(U\ge T\) by the crude \(O(T^{4q})\) bound.
+The Fourier integrand is the product minus one times at most
+\(O((1+|\xi|^{-2})\min(h^2,|\xi|^{-2}))\), using
+\(\widehat{J'_a}=i\xi\widehat{J_a}\). The integrals on the
+three ranges are \(O(h^2T)\), \(O(h^2T^{2q})\) and
+\(O(T^{2q})\), respectively, since \(2q>1\).
+
+Let \(N(a)\) count the unit intervals meeting the support of
+\(J_a\). The full support and pairing divisors across the least
+prime give
+\[
+ N(a)\ll(h+\log a)^{1-\alpha}
+       [2^{\omega(a)}(h+\log P^-(a))]^\alpha.
+\]
+To average, the total mass of \(b^{\omega(a)}/a\) is \(O(T^b)\).
+Under the associated independent-prime law, \((\log a)/T\) has
+bounded exponential moment, and
+\(\Pr(P^-(a)>\e^u,\ a>1)\ll u^{-b}\) for \(1\le u\le T\).
+For the first bound, take the ratio of Euler products with
+factors \(1+bp^{1/T}/p\) and \(1+b/p\), using
+\(\sum_{p\le z}(p^{1/T}-1)/p\ll1\). For the second, the
+probability of omitting every prime up to \(\e^u\) is
+\(\prod_{p\le\e^u}(1+b/p)^{-1}\ll u^{-b}\).
+Hence the \(2\alpha\)-moment of \(\log P^-(a)\) on \(a>1\)
+is bounded. Cauchy--Schwarz gives
+\(\sum_{a>1}q^{-\omega(a)}N(a)/a
+\ll T^{b+1-\alpha}h^\alpha\).
+On each unit interval \(I\), the squared supremum is bounded
+by \(O(\int_I(|J_a|^2+|J_a'|^2))\). Cauchy--Schwarz over
+intervals with nonzero support supplies a factor \(N(a)^{1/2}\).
+A second Cauchy--Schwarz over \(a\), using the two reciprocal
+weights just estimated, bounds the sum in (4) by
+\[
+ \ll h^{1+\alpha/2}T^\gamma,\qquad
+ \gamma=q+(b+1-\alpha)/2=1.914515642\ldots.
+\]
+As \(T=L/(\log L)^3\) and \(h=(\log L)^2\), this contributes
+\(XL^{-0.085484\ldots}(\log L)^{O(1)}\).
+With the first two bounds of (3), equation (1) gives (2) if these
+analytic steps hold as stated. All the estimates fix \(w\), the
+desired log saving and the associated cutoffs independently of
+\(X\). The puncture and endpoint bounds use only the displayed
+size constraints and the parity of \(X\).
+
+\section{Scope, verification and reproducibility}
+
+A finite reproducibility script checks the support and
+pointwise decomposition for \(2\le n\le20{,}000\) by exponentiating
+the logarithmic weights to rational numbers.
+It also exhibits a negative contribution at an admissible target.
+The finite checks do not test the asymptotic error constant or
+its uniformity. Equation (2) alone gives no positive lower bound
+for \(G\). A single pair can lie below the absolute error scale.
+For related divisor correlations, Goldston--Y\i ld\i r\i m
+\cite[Section 2]{gy} study a fixed-cutoff divisor sum and obtain a
+pair-correlation remainder \(O(R^2)\) at cutoff \(R\).
+Akeno \cite[Lemma 3.2]{akeno} treats reflected correlations of
+fixed-cutoff divisor sums for almost all targets in his comparison
+range. Bettin--Chandee--Radziwi\l\l\ \cite{bcr} use related
+Kloosterman estimates in a Dirichlet-polynomial mean-square problem.
+The statement here concerns the moving square-root hinge, its signed
+composite remainder, and a pointwise error in the reflected target.
+Priority for this precise formulation has yet to be established.
+
+VOOPA Corp carried out this study through its Goldbach Lab. The
+research program uses the World Engine's intelligence orchestration
+methodology to organize reasoning approaches, Signal Labs for signal
+evaluation, OpenAI's ChatGPT (including GPT-6.2 Sol and GPT-6.3 Astra)
+for mathematical exploration, and Anthropic's Claude for critical
+review. The argument in this draft comes from an OpenAI-assisted
+research investigation. The first AI referee report, recorded by the
+session as Claude Sonnet 5.5, checked the finite identity and raised
+questions about the analytic estimates. A second Claude report
+reproduced the estimates in one reading pass using the cited
+theorems. Independent specialist review and Lean verification are
+pending.
+The companion packet identifies the exact claims submitted for
+review and includes the historic analytic argument and dependencies.
+
+\begin{thebibliography}{9}
+\bibitem{bc} S. Bettin and V. Chandee,
+\emph{Trilinear forms with Kloosterman fractions},
+Advances in Mathematics 328 (2018), 1234--1262, Theorem 1,
+\href{https://doi.org/10.1016/j.aim.2018.01.026}{doi:10.1016/j.aim.2018.01.026}.
+\bibitem{bv} E. Bombieri, \emph{On the large sieve},
+Mathematika 12 (1965), 201--225. For the maximal
+\(\psi(y;q,r)\) formulation, see
+\href{https://personal.science.psu.edu/rcv4/571s25/Class571-06.pdf#page=21}
+{R. C. Vaughan, Math 571, Chapter 6, Bombieri's theorem}.
+\bibitem{mv} H. L. Montgomery and R. C. Vaughan,
+\emph{Multiplicative Number Theory I: Classical Theory},
+Cambridge University Press, 2007.
+\bibitem{gy} D. A. Goldston and C. Y. Y\i ld\i r\i m,
+\emph{Higher correlations of divisor sums related to primes III},
+\href{https://arxiv.org/abs/math/0209102}{arXiv:math/0209102}.
+\bibitem{akeno} M. Akeno, \emph{Small gaps between Goldbach primes},
+\href{https://arxiv.org/abs/2508.02769v3}{arXiv:2508.02769v3}.
+\bibitem{bcr} S. Bettin, V. Chandee and M. Radziwi\l\l,
+\emph{The mean square of the product of the zeta function with
+Dirichlet polynomials},
+\href{https://arxiv.org/abs/1411.7764}{arXiv:1411.7764}.
+\end{thebibliography}
+\end{document}

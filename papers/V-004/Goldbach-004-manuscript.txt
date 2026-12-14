@@ -1,0 +1,163 @@
+# Simultaneous representations of even integers with no prime reused
+
+## Abstract
+
+We study simultaneous Chen-type representations of a finite, potentially adaptive list of large even integers. Each first prime is localized to a prescribed middle-third interval, with an optional prescribed class modulo seven on targets divisible by fourteen. A lower sieve, four switched prime-product populations and a directed numerical bound supply the candidate quantitative estimate. An arbitrary finite forbidden list makes the sequential construction possible. The analytic distribution and sieve steps are submitted for independent review.
+
+## 1. Statement
+
+Here is a concrete consequence. For all sufficiently large \(X\), take a list of up to \(\lfloor X^{1/6}\rfloor\) even integers in \([X,2X]\). They may repeat. For each entry \(N\) prescribe any interval of length \(X^{0.9999}\) in its middle third. If \(14\mid N\), prescribe any nonzero residue modulo seven for the first prime as well. Then each entry has a representation
+\[
+                        N=p+s\quad\text{or}\quad N=p+rs
+\]
+with p in the prescribed interval and class, and all the letters denoting primes larger than \(X^{0.167}\). **No prime is used twice, even across different entries.** The choices can be made in order, even if each request depends on previous answers. One can also forbid any \(\lfloor X^{1/6}\rfloor\) primes in advance.
+
+The exponent on the interval is close to one. This is an asymptotic result and gives no explicit starting value of X. A finite computation is unnecessary for the proof.
+
+### Quantitative form
+
+Let \(L=\log X,\ H=X^{.9999},\ \alpha=.167,\ b=.236,\ d=.4997\). Define
+\[
+ \nu_N(\ell)=\begin{cases}1&\ell\mid N,\\2&\ell\nmid N,\end{cases}
+ \quad
+ D_N(q)=q\prod_{\ell\mid q}(1-\nu_N(\ell)/\ell),
+ \qquad
+ S(N)=\prod_{\ell}\frac{1-\nu_N(\ell)/\ell}{(1-1/\ell)^2},
+\]
+where the products are over primes. For even N the singular series \(S(N)\) has an absolute positive lower bound. By the Chinese remainder theorem \(D_N(q)\) counts the residues a modulo q satisfying \(\gcd(a(N-a),q)=1\). Call them admissible.
+
+**Theorem candidate.** For sufficiently large X there is a set \(\mathcal E_X\subset[1,X^{.0001}]\) of exceptional integer moduli with
+\[
+             \sum_{q\in\mathcal E_X}1/q\ll_A L^{-A}
+                    \quad\text{for every fixed }A>0.
+\]
+Simultaneously for all the following choices
+
+* \(1\le q\le X^{.0001}\) outside \(\mathcal E_X\),
+* every even \(X\le N\le 2X\), every admissible a modulo q, and
+* every interval \(J\subset(N/3,2N/3)\) of length H,
+
+the number of primes \(p\in J,\ p\equiv a\bmod q\) for which \(N-p\) is prime or a product of two distinct primes, all greater than \(X^\alpha\), is at least
+\[
+                   .002\frac{S(N)H}{D_N(q)L^2}.                     \tag{1}
+\]
+We may require the primes in each representation to be pairwise distinct and to avoid any prescribed set of at most \(4X^{1/6}\) primes, with the same lower bound.
+
+There are **no exceptional targets**. The exceptional moduli, if any, are common to the entire interval of targets. For every fixed B they exclude no \(q\le L^B\) eventually, since one excluded q of that size would contribute at least \(L^{-B}\). In particular we may take 1 or 7. When \(14\mid N\), \(D_N(7)=6\).
+
+## 2. Distribution used in the proof
+
+Throughout, intervals may have either endpoint convention. Use the prime indicator and four other indicators \(W_{j,i}(m)\) with \(j=3,4,\ i=0,1\). The latter require m squarefree with exactly j distinct prime factors, all greater than \(X^\alpha\), with exactly i of them at most \(X^b\). Each m counts once. For any of these five sources W put
+\[
+ E_W(k)=\max_{(c,k)=1}\ \sup_{K}
+ \left|\sum_{\substack{m\in K\\m\equiv c\bmod k}} W(m)
+      -\frac{\sum_{m\in K}W(m)}{\varphi(k)}\right|,
+\]
+where \(K\subset[X/4,2X]\) has length at most H. With any fixed positive A and B one has
+\[
+ \sum_{k\le X^{.4998}}\tau(k)^B E_W(k)\ll_{A,B} H L^{-A}.           \tag{2}
+\]
+Here \(\tau\) is the divisor function. For primes this follows from Perelli, Pintz and Salerno [1, (2) and Theorem, pp. 529–530] with \(\theta=.9999\). The available exponent is \(.4999\) before logarithmic losses. Use a fixed number of dyadic ranges at scale X, subdividing K into a bounded number of intervals if needed. Removing higher prime powers costs \(O(X^{1/2+.4998}L^2)\) before divisor weights, and partial summation removes the logarithmic weights. Subtract the estimate at modulus 1 divided by \(\varphi(k)\) to use the exact total. For the other sources use the [product distribution lemma](chen_product.md), with increasing prime tuples and the coprime mask dropped from the center. Divisor weights in either estimate follow by Cauchy from the unweighted result with arbitrary log saving, the trivial bound \(O(H/\varphi(k))\) and fixed divisor moments. No conjecture on Dirichlet zeros is used.
+
+Set
+\[
+          E(q)=\sum_W\ \sum_{m\le X^d}\tau(qm)^3 E_W(qm).
+\]
+Since \(.0001+d=.4998\), summing over q and using (2) with an extra divisor factor gives \(\sum_q E(q)\ll_A H L^{-A}\) for arbitrary A. Discard precisely the q with \(E(q)>H/(qL^{10})\). This gives the asserted reciprocal bound with the same exceptional set for every A, after increasing the saving in (2). All choices of N, a and J are still free. In what follows write
+\[
+                            U=\frac{S(N)H}{D_N(q)L^2}.
+\]
+Thus \(E(q)=o(U)\) uniformly. Every modulus below is \(qm\) with \(m\le X^d\), and the number of occurrences of a given m is bounded by a constant depending only on the fixed sieve tolerance times \(\tau(qm)^3\).
+
+## 3. Sieve normalization
+
+For a source in its prescribed class sieve the reflected integer by primes \(\ell\nmid Nq\). A squarefree product e of them imposes one reduced class modulo qe by the Chinese remainder theorem. The main density is \(1/\varphi(e)\), by (2). For primes dividing q, admissibility excludes divisibility of either entry. For primes dividing N, a prime p on the first side cannot cause a small factor of \(N-p\) since \(p\gg X\). In switched upper bounds we may simply omit these primes from the sieve.
+
+For v in a fixed compact subinterval of \((0,1)\), Mertens' theorem gives
+\[
+ V(X^v)=\prod_{\substack{\ell\le X^v\\\ell\nmid Nq}}
+           \left(1-\frac1{\ell-1}\right)
+   =(1+o(1))\frac{e^{-\gamma} S(N)\varphi(q)}{v L D_N(q)}.         \tag{3}
+\]
+Indeed divide by the ordinary Mertens product. The ratio at a prime outside Nq is \(1-1/(\ell-1)^2\), at a prime of N it is \(\ell/(\ell-1)\), and a prime of q outside N supplies the extra factor \((\ell-1)/(\ell-2)\) over the singular series. The product of these extra factors is \(\varphi(q)/D_N(q)\). The omitted tail at primes of Nq is uniform by \(\sum_{\ell\mid Nq,\ell>X^v}1/\ell\ll L X^{-v}\). The dimension-one product condition follows by including all primes except 2 in a ratio of sieve products and using Mertens' theorem with its standard remainder.
+
+Apply the Rosser–Iwaniec linear sieve [2, Lemma 2.2]. At level \(X^\kappa\), sieving through \(X^v\), put \(s=\kappa/v\). We use the lower factor \(2e^\gamma \log(s-1)/s\) for \(2<s<3\) and the upper factor \(e^\gamma\) at \(s=2\). Equivalently one may approach \(s=2\) from above. Its remainders are bounded by the sum of absolute progression errors with fixed divisor weights. More precisely, first fix the tolerance \(\epsilon\) in [2]. The remainders cost \(O_\epsilon(E(q))\), and the relative main errors are \(O(\epsilon)+o_\epsilon(1)\). Take the limit in X before sending \(\epsilon\) to zero. For the lower count the strict sieve cutoff is \(\lfloor X^\alpha\rfloor+1\), which changes the ratio by \(o(1)\). For upper bounds use the strict cutoff equal to the square root of the available level. In each application use the source's exact total divided by \(\varphi(q)\) before applying (3). The prime total on J is \((1+o(1))H/L\), by the same short-interval estimate at modulus 1.
+
+## 4. Counting partners
+
+Write \(m=N-p\). Among primes p in the prescribed interval and class retain only m with no prime factor \(\le X^\alpha\). Let C count these p. Write \(k(m)\) for the number of distinct factors of m that are primes in \((X^\alpha,X^b]\) and M for the sum of k over C. By (3) and the lower linear sieve at level \(X^d\),
+\[
+                  C/U\ge \frac2d\log(d/\alpha-1)-o(1).             \tag{4}
+\]
+For a mark \(\ell=X^x\) in the indicated band we impose \(\ell\mid m\). Only \(\ell\nmid Nq\) can occur. The main term gains \(1/(\ell-1)\). Sieve through \(X^{(d-x)/2}\) with level \(X^d/\ell\), an upper bound since \((d-\alpha)/2<\alpha\). The mark exceeds the new sieve cutoff. Every resulting modulus is \(q\ell e\), and at most \(\tau(\ell e)\) choices of the mark correspond to the same product. The remainder is therefore covered by \(E(q)\). The main terms are positive so we can restore the missing marks dividing Nq when bounding them above. By partial summation over primes,
+\[
+              M/(2U)\le\int_\alpha^b\frac{dx}{x(d-x)}+o(1).        \tag{5}
+\]
+If one uses the sieve with fixed parameters only, take finitely many bins in x and use the smallest available level in each, then let the mesh tend to zero. The same integral results.
+
+The cost of deleting nonsquarefree m is \(O(X^{1-\alpha})=o(U)\), by summing \(2X/\ell^2\) over primes above \(X^\alpha\). The number of their marks is bounded. On a squarefree survivor use the weight \(1-k(m)/2\). If m has five or more prime factors and at most one mark, it exceeds \(X^{\alpha+4b}>2X\) for large X. For three or four factors the only positive weights occur at zero and one mark. Let \(B_{j,i}\) count primes p in the prescribed interval and class with \(W_{j,i}(N-p)=1\). If T counts the desired prime or semiprime partners, we obtain
+\[
+           T\ge C-\tfrac12 M
+                -\sum_{j=3}^4(B_{j,0}+\tfrac12 B_{j,1})-o(U).      \tag{6}
+\]
+This follows term by term because on a prime or semiprime the weight is at most one.
+
+## 5. Switching the triple and quadruple counts
+
+Use the products counted by \(W_{j,i}\) as the new source, in the interval \(N-J\) and the class \(N-a\bmod q\). For the reflected integer to be prime it must survive sieving through \(X^{d/2}\). The upper linear sieve at level \(X^d\) and (2)–(3) give
+\[
+       B_{j,i}/U\le 2I_{j,i}/d+o(1),\qquad
+       \sum_{m\in N-J}W_{j,i}(m)=(I_{j,i}+o(1))H/L.                 \tag{7}
+\]
+The following evaluation makes explicit the unweighted source totals. Put
+\[
+ F_2(v)=\log(v-1),\qquad
+ F_3(v)=\int_0^{v-3}\frac{\log(1+t)}{2+t}\,dt
+\]
+for \(v\ge2,3\) respectively. With \(l_1=\alpha,\ h_1=b,\ y_1(x)=b\) and \(l_0=b,\ h_0=1/j,\ y_0(x)=x\), the integrals are
+\[
+              I_{j,i}=\int_{l_i}^{h_i}
+       F_{j-1}\left(\frac{1-x}{y_i(x)}\right)\frac{dx}{x(1-x)}.    \tag{8}
+\]
+
+Here are details on the short interval. Sort the factors increasingly. Fix all but the last, with product u. The last prime is in an interval inside \([X/(4u),2X/u]\) of length at most \(H/u\), subject to its lower cut. When nonempty, \(Y=X/u\gg X^\alpha\) and \(H/u=YX^{-.0001}\gg Y^{.85}\). The prime estimate [1] at modulus 1 and exponent .85, splitting into pieces of length at most a constant times \(Y^{.85}\), replaces this last count by its logarithmic integral with error \(O_A((H/u)L^{-A})\). This allows arbitrarily short pieces. The reciprocal sum over the other factors is bounded for fixed j and \(\alpha>0\). Use strict ordering throughout.
+
+In the resulting integral let the product run over \(v\in N-J\). Uniformly \(\log_X v=1+O(1/L)\). Each other prime share \(x_i=\log_X p_i\) has reciprocal measure tending to \(dx_i/x_i\) on fixed intervals away from zero by Mertens. The logarithm of the last prime contributes the denominator \(L(1-\sum x_i+O(1/L))\), bounded away from zero after division by L. The faces of the limiting ordered simplex have zero measure, so the \(O(1/L)\) shifts in its cuts are harmless uniformly, by first trapping each face in a fixed thin strip. Hence the density on the ordered simplex is \(1/\prod x_i\) in the first \(j-1\) shares, the last determined by sum one. For the smallest share x, the remaining shares sum to \(1-x\) and exceed \(y_i(x)\) up to boundary points. For two remaining factors, integration gives \(F_2((1-x)/y_i(x))/(1-x)\). For three, integrate their smallest share w from \(y_i(x)\) to \((1-x)/3\) with density
+\[
+                  \frac{\log((1-x-2w)/w)}{w(1-x-w)}.
+\]
+Substitute \(t=(1-x)/w-3\) to obtain the displayed \(F_3\) expression. This proves (8) with no ordering multiplicity.
+
+## 6. The positive margin and deletion of arbitrary primes
+
+Combining (4)–(8) and integrating (5) gives
+\[
+ \frac TU\ge \frac1d\left(
+  \log\frac{(d-\alpha)(d-b)}{\alpha b}
+       -I_{3,1}-2I_{3,0}-I_{4,1}-2I_{4,0}\right)-o(1).
+\]
+The coefficient preceding the asymptotic error is at least
+\[
+             \frac{129018424899}{49970000000000}>.00258 .
+\]
+This is a directed bound. The [integer check](chen_six.py) takes 16,384 left rectangles for each decreasing integrand in (8) and upper bounds the inner integral by right rectangles. Its integrand is increasing on the required range inside \([0,1]\). For each logarithm it uses the positive series for \(2\operatorname{atanh}((r-1)/(r+1))\), with argument at most \(1/2\), and a geometric bound for the remainder. [The certificate notes](chen_six.md) give the rounding rules and intermediate integers. In that notation \(I_{3,i}=T_i\) and \(I_{4,i}=Q_i\). Only the first parameter row is used here.
+
+The possible equality \(p=N-p\) costs at most one position. If the partner is composite it cannot contain p because \(p>N/3\). A forbidden prime can remove at most one p as first entry. On the other side it must exceed \(X^\alpha\) and be coprime to q by admissibility. For any one such prime \(\ell\), the congruence \(p\equiv N\bmod\ell\) and the given class modulo q together remove at most \(H/(q\ell)+1\) places. Deleting any \(4X^{1/6}\) forbidden primes therefore costs at most
+\[
+                 4(H/q)X^{-1/3000}+8X^{1/6}=o(U).
+\]
+All errors are uniform in the indicated choices, proving (1). Before any request in the opening statement, the original forbidden list and all the primes used earlier together contain at most \(4X^{1/6}\) primes. Apply (1) with these forbidden, choosing q equal to 1 or 7. The right side tends to infinity uniformly. This proves the claimed sequential choice property.
+
+## 7. Exact limit of the conclusion
+
+If a particular even N has no two-prime representation, every solution furnished here must have a semiprime partner. In that case the theorem forces abundant prime-plus-semiprime representations even after the stated deletions. The proof does not contradict that possibility.
+
+## References
+
+1. A. Perelli, J. Pintz and S. Salerno, [Bombieri’s theorem in short intervals](https://www.numdam.org/article/ASNSP_1984_4_11_4_529_0.pdf), Annali della Scuola Normale Superiore di Pisa, Classe di Scienze (4) 11 (1984), 529–539, (2) and the theorem on p. 530.
+2. J. Wu, [Chen’s double sieve, Goldbach’s conjecture and the twin prime problem](https://www.impan.pl/shop/publication/transaction/download/product/82961), Acta Arithmetica 114 (2004), Lemma 2.2. Only the classical linear sieve in that lemma is needed here.
+3. For the multiplicative large sieve and the separation of product restrictions, the precise estimates and proof used here are in [the product lemma](chen_product.md), §§2–5.
+
+## Research and AI disclosure
+
+VOOPA Corp conducted the research through VOOPA Goldbach Lab. The research program used VOOPA World Engine to orchestrate intelligence and VOOPA Signal Labs to evaluate research signals. OpenAI’s ChatGPT, including GPT‑6.2 Sol and GPT‑6.3 Astra across the program, assisted the mathematical investigation. Anthropic’s Claude is used for critical review in the program. This draft’s review record will identify the actual session and model when reported. Program activity spans services and devices, so the local record can contain only part of the provenance.

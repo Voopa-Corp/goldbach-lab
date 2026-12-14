@@ -1,0 +1,5 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+'VOOPAGoldbach.Publication004.directedBound' depends on axioms: [propext]
+'VOOPAGoldbach.Publication004.lowerCountMargin' depends on axioms: [propext]
+'VOOPAGoldbach.Publication004.deletionExponent' depends on axioms: [propext]
+'VOOPAGoldbach.Publication004.markedSieveCutoff' depends on axioms: [propext]

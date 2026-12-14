@@ -1,0 +1,7 @@
+name = "GoldbachLab"
+version = "0.1.0"
+defaultTargets = ["GoldbachLab"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "GoldbachLab"

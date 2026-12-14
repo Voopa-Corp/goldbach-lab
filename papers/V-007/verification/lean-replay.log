@@ -1,0 +1,5 @@
+Lean 4.19.0 (arm64 macOS) · fresh local replay
+
+'VOOPAGoldbach.Publication007.fourShiftCost' depends on axioms: [propext]
+'VOOPAGoldbach.Publication007.momentSaving' depends on axioms: [propext]
+'VOOPAGoldbach.Publication007.diagnosticBound' depends on axioms: [propext]
